@@ -13,8 +13,8 @@ Parallel development is organized across five tracks, with independent verificat
 |---|---|---|---|
 | Verifier | `track/verifier-tests` | Independent verification suite (`tests/test_verifiers.py`) and cross-track audit | Merged (`6196ebb`) |
 | Track 1 | `track1/small-k-frontier` | C++20/OpenMP SA+tabu & congruent-number search (`src/square_sumset_search.cpp`), CaDiCaL SAT encoder (`src/sat_small_sumset.py`), `explore_squares.py` | In progress |
-| Track 2 | `track2/large-k-constructions` | Algebraic family scaling benchmark (`src/benchmark_constructions.py`) across consecutive, modularly sieved, Gaussian-integer, and multi-track grids | In progress |
-| Track 3 | `track3/hilbert-cubes` | C++20/OpenMP 3D $\to$ 4D Hilbert cube of squares search (`src/hilbert_cube_search.cpp`) | In progress |
+| Track 2 | `track2/large-k-constructions` | Algebraic family scaling benchmark (`src/benchmark_constructions.py`) across consecutive, modularly sieved, Gaussian-integer, and multi-track grids | Merged (`c646396`) |
+| Track 3 | `track3/hilbert-cubes` | C++20/OpenMP 3D $\to$ 4D Hilbert cube of squares search (`src/hilbert_cube_search.cpp`) | Merged (`3625bca`) |
 | Track 4 | `main` | Repository documentation (`README.md`, `updates.md`), build system (`Makefile`), AMS LaTeX manuscript (`paper/green60_squares_sumsets.tex`) | Kickoff complete |
 
 ### Starting Mathematical Baseline (from `deep-research-result.md`)
@@ -52,3 +52,27 @@ Parallel development is organized across five tracks, with independent verificat
   - Toolchain: `leanprover/lean4:v4.33.1`, Mathlib `rev = "v4.33.1"`, `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
   - Module & declaration: `FormalConjectures.GreensOpenProblems.«60»`, `Green60.green_60`.
   - Accepted submission formats: full proof/disproof in `proofs/Green60.green_60.lean` (`OMA.solution` / `OMA.disproof`) or a reduction in `reductions/Green60.green_60.R1.lean`, using only standard axioms `{propext, Classical.choice, Quot.sound}` and no `sorry`/`admit`/`native_decide`.
+
+---
+
+## 2026-11-29 — Track 3 (`hilbert-cubes`) & Track 2 (`large-k-constructions`) Merged
+
+### Branch Integration: `track3/hilbert-cubes`
+- Merged verified branch `track3/hilbert-cubes` (source commit `bbd468b`, merge commit `3625bca`) into `main`.
+- Added `src/hilbert_cube_search.cpp` (compiled cleanly with `g++ -Wall -Wextra -Werror -O3 -std=c++20 -fopenmp` to `bin/hilbert_cube_search`) and `results/hilbert_cubes_summary.json`.
+- Verified certified bounds across all four phases (87.34s total on 3 OpenMP threads, peak RSS 122.70 MB; **0 reduced 4D Hilbert cubes found**):
+  - **Phase 1 (Exhaustive 2D/3D/4D census, max root $R = 12{,}000$, squares $\le 1.44 \times 10^8$, 3.01s):** $72{,}952{,}832$ reduced 2D cubes ($72{,}937{,}512$ strictly positive), $3{,}542$ reduced 3D cubes (all $3{,}542$ strictly positive, $1{,}208$ primitive, $0$ with $b_0 = 0$; smallest is $H(100; 2400, 4389, 8736)$ with roots $\{10, 50, 67, 83, 94, 106, 115, 125\}$), $0$ reduced 4D cubes. Unbounded 4D extension testing ruled out any $b_4 \in \mathbb{Z}$ extending any of the $3{,}542$ 3D cubes.
+  - **Phase 2 (Deep exhaustive 4D search, max root $R = 75{,}000$, squares $\le 5.625 \times 10^9$, 52.24s):** $30{,}199{,}677$ step candidates with $\ge 8$ representations; $0$ reduced 4D cubes.
+  - **Phase 3 (Unbounded smallest-step 4D search, all $b_1 \le 40{,}000{,}000$, no root cap, roots up to $2 \times 10^7$, 18.03s):** $8{,}236{,}259$ candidates; $0$ reduced 4D cubes.
+  - **Phase 4 (Targeted smooth/congruent-number 3D $\to$ 4D search, $400$ steps $24 \mid b_1$ up to $b_1 \le 1.99 \times 10^{11}$, roots up to $4.97 \times 10^{10}$, 14.06s):** $687$ reduced 3D cubes ($22$ primitive, largest sampled root $3{,}261{,}125$); $0$ reduced 4D cubes.
+
+### Branch Integration: `track2/large-k-constructions`
+- Merged verified branch `track2/large-k-constructions` (source commit `ebd6e26`, merge commit `c646396`) into `main`.
+- Added `src/benchmark_constructions.py`, `src/sumset_eval.cpp` (added `bin/sumset_eval` to `Makefile`), `results/constructions_scaling.csv` (78 rows across 8 constructions covering all 4 families, $k = 10 \dots 10{,}000$; `congruent_3ap_tracks` up to $k = 2{,}500$), and `results/scaling_summary.json`.
+- `make test` on `main`: **13 passed, 3 skipped** (0.109s) — all Track 2 and Track 3 verifier checks pass; only Track 1 checks remain skipped pending merge.
+- Verified scaling highlights ($L = |A+A|\sqrt{\log k}/k^2$, $\alpha(k) = \log|A+A|/\log k$):
+  - **$k \le 250$:** `congruent_3ap_tracks` (parallel 3-APs on rank-4 curve $E_{29274}$) leads at every $k$: $k=10 \implies 40$ ($L=0.6070, \alpha=1.6021$), $k=50 \implies 747$ ($L=0.5910, \alpha=1.6912$), $k=100 \implies 2{,}905$ ($L=0.6234, \alpha=1.7316$), $k=250 \implies 17{,}680$ ($L=0.6647, \alpha=1.7713$); saturates near $\frac{5}{18}k^2$ ($k=2{,}500 \implies 1{,}739{,}305$, $L=0.7784$).
+  - **$500 \le k \le 10{,}000$:** `mod30_gcd` ($\gcd(x,30)=1$) overtakes at $k=500$ ($67{,}966$, $L=0.6777$) and leads through $k=10{,}000$ ($23{,}161{,}234$, $L=0.7029$, $\alpha=1.8412$, $E(A)=680{,}729{,}792$, $0.8895\times$ consecutive $26{,}037{,}355$, $L=0.7902$).
+  - **Modular sieve crossover:** `mod30_gcd` beats both `mod6_gcd` ($L=0.7430$ at $k=10{,}000$) and `mod210_gcd` ($L=0.7996$ at $k=10{,}000$, crossing above consecutive at $k \ge 5{,}000$).
+  - **Gaussian clusters & energy:** `gaussian_single_N` beats consecutive slightly at $k=10$ ($51$ vs $52$) but degrades to $\sim \frac{1}{2}k^2$ ($50{,}000{,}001$ at $k=10{,}000$); normalized energy $E(A)/(k^2 \log k)$ stays $O(1)$ across all families ($0.646$ consecutive, $0.739$ `mod30_gcd` at $k=10{,}000$).
+- Synced `paper/green60_squares_sumsets.tex` Sections 4.2 and 4.3 with verified Track 2 and Track 3 tables and rebuilt `paper/green60_squares_sumsets.pdf`.

@@ -10,16 +10,20 @@ PAPER_DIR   := paper
 PAPER_BASE  := green60_squares_sumsets
 
 SEARCH_BIN  := $(BIN_DIR)/square_sumset_search
+EVAL_BIN    := $(BIN_DIR)/sumset_eval
 HILBERT_BIN := $(BIN_DIR)/hilbert_cube_search
 
 .PHONY: all search sat-verify benchmark hilbert test paper clean
 
-all: $(SEARCH_BIN) $(HILBERT_BIN) paper
+all: $(SEARCH_BIN) $(EVAL_BIN) $(HILBERT_BIN) paper
 
 $(BIN_DIR) $(RESULTS_DIR):
 	mkdir -p $@
 
 $(SEARCH_BIN): $(SRC_DIR)/square_sumset_search.cpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(EVAL_BIN): $(SRC_DIR)/sumset_eval.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(HILBERT_BIN): $(SRC_DIR)/hilbert_cube_search.cpp | $(BIN_DIR)
@@ -31,7 +35,7 @@ search: $(SEARCH_BIN) | $(RESULTS_DIR)
 sat-verify: | $(RESULTS_DIR)
 	$(PYTHON) $(SRC_DIR)/sat_small_sumset.py
 
-benchmark: | $(RESULTS_DIR)
+benchmark: $(EVAL_BIN) | $(RESULTS_DIR)
 	$(PYTHON) $(SRC_DIR)/benchmark_constructions.py
 
 hilbert: $(HILBERT_BIN) | $(RESULTS_DIR)
