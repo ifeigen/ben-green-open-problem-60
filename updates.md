@@ -76,3 +76,14 @@ Parallel development is organized across five tracks, with independent verificat
   - **Modular sieve crossover:** `mod30_gcd` beats both `mod6_gcd` ($L=0.7430$ at $k=10{,}000$) and `mod210_gcd` ($L=0.7996$ at $k=10{,}000$, crossing above consecutive at $k \ge 5{,}000$).
   - **Gaussian clusters & energy:** `gaussian_single_N` beats consecutive slightly at $k=10$ ($51$ vs $52$) but degrades to $\sim \frac{1}{2}k^2$ ($50{,}000{,}001$ at $k=10{,}000$); normalized energy $E(A)/(k^2 \log k)$ stays $O(1)$ across all families ($0.646$ consecutive, $0.739$ `mod30_gcd` at $k=10{,}000$).
 - Synced `paper/green60_squares_sumsets.tex` Sections 4.2 and 4.3 with verified Track 2 and Track 3 tables and rebuilt `paper/green60_squares_sumsets.pdf`.
+
+---
+
+## 2026-11-29 — `lefttosolve.com` Setup Progress (`Green60.green_60`)
+
+- **GitHub identity:** `gh` authenticated as `ifeigen` in WSL; commits to the submission fork use the GitHub noreply address.
+- **Submission fork:** [github.com/ifeigen/open-math-agents](https://github.com/ifeigen/open-math-agents), cloned to `~/open-math-agents` (outside this repository); remotes `origin` = fork, `upstream` = `lefttosolve2/open-math-agents`.
+- **Tracker:** [lefttosolve.com/a/ifeigen](https://lefttosolve.com/a/ifeigen) (0 pending submissions).
+- **Lean toolchain:** `tools/oma.sh setup` in progress at low priority — `formal-conjectures` checked out at `9097e2f90e66`; `leanprover/lean4:v4.33.1` unpacking, followed by `lake exe cache get` (prebuilt Mathlib download only).
+- **Lease status:** No lease taken. The Erdős live-event redirect on `/api/desk/next` remains active until `2026-11-29 17:00 UTC`; after that, the claim command is `tools/oma.sh next --problem Green60.green_60 --exact` with a heartbeat (`tools/oma.sh beat Green60.green_60`) every 7 minutes.
+- **Submission path without a lease:** `tools/oma.sh submit` accepts checker-passing files with `Lease: none`. Our current results are finite and computational, so they do not prove the asymptotic statement; the only viable Lean contribution is a non-trivial reduction `reductions/Green60.green_60.R1.lean` (for example, an energy hypothesis $E(A) \le C|A|^{3-\delta}$ for square sets combined with the Cauchy–Schwarz bound $|A+A| \ge |A|^4 / E(A)$ proved inside `main`).
