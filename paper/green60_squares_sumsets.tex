@@ -215,13 +215,13 @@ since $(k - 2)^2 - \frac{16}{3}k = k^2 - \frac{28}{3}k + 4 > 0$ for every $k \ge
 \begin{equation}
     Q(N) \le m\,Q(13) + Q(r) = 6m + Q(r), \label{eq:block-partition}
 \end{equation}
-where we used $Q(13) = 6$ from Lemma~\ref{lem:gx}. We determine $Q(r)$ for every $0 \le r \le 12$: trivially $Q(0) = 0$, $Q(1) = 1$, $Q(2) = 2$, and $Q(3) = 3$; Lemma~\ref{lem:no-4ap} gives $Q(4) = 3$ and $Q(5) \le 4$ (with equality attained by $\{7^2, 13^2, 17^2, 23^2\}$); Lemma~\ref{lem:gx} gives $Q(6) = Q(7) = 4$ and $Q(8) = Q(9) = Q(10) = Q(11) = Q(12) = 5$. Evaluating $2Q(r) - r - 1$ over $0 \le r \le 12$ produces
+where we used $Q(13) = 6$ from Lemma~\ref{lem:gx}. We determine $Q(r)$ for every $0 \le r \le 12$: trivially $Q(0) = 0$, $Q(1) = 1$, $Q(2) = 2$, and $Q(3) = 3$; Lemma~\ref{lem:no-4ap} gives $Q(4) = 3$ and $Q(5) \le 4$ (with equality attained by $\{7^2, 13^2, 17^2, 23^2\}$); Lemma~\ref{lem:gx} gives $Q(6) = Q(7) = 4$ and $Q(8) = Q(9) = Q(10) = Q(11) = Q(12) = 5$. Evaluating $2Q(r) - r + 1$ over $0 \le r \le 12$ produces
 \[
-    \max_{0 \le r \le 12} \big(2Q(r) - r - 1\big) = 2,
+    \max_{0 \le r \le 12} \big(2Q(r) - r + 1\big) = 4,
 \]
-attained at $r = 3$ and $r = 5$. Since $m \ge 4$, multiplying~\eqref{eq:block-partition} by $2$ gives
+attained at $r = 3$ ($Q(3) = 3$) and $r = 5$ ($Q(5) = 4$). Since $m \ge 4$, we have $2Q(r) - r + 1 \le 4 \le m$, and multiplying~\eqref{eq:block-partition} by $2$ yields
 \[
-    2Q(N) \le 12m + 2Q(r) = (13m + r + 1) + \big(2Q(r) - r - 1 - m\big) \le 2k + (2 - 4) = 2k - 2 < 2k.
+    2Q(N) \le 12m + 2Q(r) \le 13m + r - 1 = N - 1 = 2k - 2 < 2k.
 \]
 Consequently $Q(2k - 1) < k$ for all $k \ge 27$, completing the contradiction in case~(2) and establishing~\eqref{eq:linear-lower}.
 \end{proof}

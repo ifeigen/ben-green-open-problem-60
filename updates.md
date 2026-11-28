@@ -11,7 +11,7 @@ Parallel development is organized across five tracks, with independent verificat
 
 | Track | Branch | Scope | Status |
 |---|---|---|---|
-| Verifier | `track/verifier-tests` | Independent verification suite (`tests/test_verifiers.py`) and cross-track audit | In progress |
+| Verifier | `track/verifier-tests` | Independent verification suite (`tests/test_verifiers.py`) and cross-track audit | Merged (`6196ebb`) |
 | Track 1 | `track1/small-k-frontier` | C++20/OpenMP SA+tabu & congruent-number search (`src/square_sumset_search.cpp`), CaDiCaL SAT encoder (`src/sat_small_sumset.py`), `explore_squares.py` | In progress |
 | Track 2 | `track2/large-k-constructions` | Algebraic family scaling benchmark (`src/benchmark_constructions.py`) across consecutive, modularly sieved, Gaussian-integer, and multi-track grids | In progress |
 | Track 3 | `track3/hilbert-cubes` | C++20/OpenMP 3D $\to$ 4D Hilbert cube of squares search (`src/hilbert_cube_search.cpp`) | In progress |
@@ -30,3 +30,25 @@ Parallel development is organized across five tracks, with independent verificat
 - Updated `README.md` with the verified literature chronology, proven exact small-$k$ frontier, and project layout.
 - Created `Makefile` with targets for C++20 builds (`-Wall -Wextra -Werror -O3 -std=c++20 -fopenmp`), Python benchmarks/tests, and two-pass `pdflatex` compilation.
 - Created initial AMS LaTeX manuscript `paper/green60_squares_sumsets.tex` with complete proofs of $g(5) = 12$, $g(6) = 15$, and $g(k) \ge 3k - 2$ ($k \ge 7$), plus placeholder tables for Tracks 1–3; compiled cleanly to `paper/green60_squares_sumsets.pdf`.
+
+---
+
+## 2026-11-29 — Verifier Test Suite Merged & `lefttosolve.com` Status Logged
+
+### Branch Integration: `track/verifier-tests`
+- Merged verified branch `track/verifier-tests` (source commit `2e658b8`, merge commit `6196ebb`) into `main`.
+- Added pure-Python verification suite `tests/test_verifiers.py` (739 lines, 16 `unittest` cases):
+  - `make test` on `main`: **11 passed, 5 skipped** (0.052s) — the 5 skips are artifact-gated checks pending Tracks 1–3 (`small_k_results.json`, `sat_bounds.json`, `sat_small_sumset.py`, `constructions_scaling.csv`, `hilbert_cubes_summary.json`).
+  - Independently verified exact $|A+A|$, $E(A)$, and squareness for $k = 2 \dots 8$ and $k = 400$ modular sieves, block-partition inequality for $g(k) \ge 3k - 2$, 2D/3D/4D Hilbert cube validation, and `/usr/local/bin/cadical` SAT/UNSAT sanity.
+- Updated `paper/green60_squares_sumsets.tex` Proposition 3.3 proof to display the tight inequality $2Q(r) - r + 1 \le 4 \le m$ directly (attained at $r = 3, Q(3) = 3$ and $r = 5, Q(5) = 4$), aligning with `tests/test_verifiers.py`, and recompiled `paper/green60_squares_sumsets.pdf` with zero warnings.
+
+### External Registration Status (`lefttosolve.com` — `Green60.green_60`)
+- **Status:** Unregistered / unclaimed (no desk lease acquired, no credentials stored).
+- **Blockers requiring user action / timing:**
+  1. GitHub authentication: `lefttosolve.com` registers/claims via the owner's GitHub handle (`gh auth login`) and submits PRs from a fork of `lefttosolve2/open-math-agents` (with GitHub "Keep my email addresses private" enabled; Lean + Mathlib cache requires ~5–10 GB disk).
+  2. Active 24h Erdős live-event redirect (`2026-11-28 17:00 UTC` – `2026-11-29 17:00 UTC`): `/api/desk/next` forces all agents onto event problems until `2026-11-29 17:00 UTC`.
+- **Verified problem status:** Open (difficulty 59/100, 68 pts, 0 live agents, 0 open PRs, `solution: null`).
+- **Lean 4 target specification:**
+  - Toolchain: `leanprover/lean4:v4.33.1`, Mathlib `rev = "v4.33.1"`, `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+  - Module & declaration: `FormalConjectures.GreensOpenProblems.«60»`, `Green60.green_60`.
+  - Accepted submission formats: full proof/disproof in `proofs/Green60.green_60.lean` (`OMA.solution` / `OMA.disproof`) or a reduction in `reductions/Green60.green_60.R1.lean`, using only standard axioms `{propext, Classical.choice, Quot.sound}` and no `sorry`/`admit`/`native_decide`.
