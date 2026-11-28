@@ -7,3 +7,16 @@ __pycache__/
 venv/
 .lake/
 .DS_Store
+
+# Compiled C++ binaries
+bin/
+
+# LaTeX auxiliary build artifacts
+*.aux
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg

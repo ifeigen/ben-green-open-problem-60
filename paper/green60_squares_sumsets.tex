@@ -1,0 +1,361 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=green!50!black,urlcolor=blue!80!black]{hyperref}
+\usepackage[margin=1.2in]{geometry}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Sq}{\mathcal{S}}
+
+\title[Sumsets of Squares and Green's Open Problem 60]{Exact Small-Cardinality Bounds and Computational Investigations for Sumsets of Squares}
+\author{Mathematical Research Notes}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Ben Green's Open Problem~60 asks whether an absolute constant $c > 0$ exists such that every finite set $A \subset \{n^2 : n \in \N\}$ with $|A| \ge 2$ satisfies $|A + A| \ge |A|^{1+c}$. We determine the exact values of the finite extremal function $g(k) = \min_{|A|=k} |A + A|$ for $k \le 6$, proving $g(5) = 12$ and $g(6) = 15$, and establish the linear lower bound $g(k) \ge 3k - 2$ for every $k \ge 7$ via Freiman's $3k-3$ structure theorem and exact bounds on squares in arithmetic progressions. We also report computational investigations across three directions: small-cardinality extremal search and bounded Boolean satisfiability certificates, large-cardinality scaling across four algebraic constructions, and parallel searches for four-dimensional Hilbert cubes of squares.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\N = \{0, 1, 2, \dots\}$ denote the set of non-negative integers and let $\Sq \coloneqq \{n^2 : n \in \N\}$ denote the set of integer squares. For a finite subset $A \subset \Z$, the twofold sumset and additive energy of $A$ are defined by
+\begin{align*}
+    A + A &\coloneqq \{a + b : a, b \in A\}, \\
+    E(A) &\coloneqq |\{(a_1, a_2, a_3, a_4) \in A^4 : a_1 + a_2 = a_3 + a_4\}|.
+\end{align*}
+Green~\cite[Problem~60]{green-open} posed the following problem on the additive expansion of finite sets of squares.
+
+\begin{problem}[Green's Open Problem~60]\label{prob:green60}
+Determine whether there exists an absolute constant $c > 0$ such that every finite subset $A \subset \Sq$ with $|A| \ge 2$ satisfies
+\[
+    |A + A| \ge |A|^{1 + c}.
+\]
+\end{problem}
+
+A stronger conjecture of Ruzsa~\cite[Conjecture~5]{cilleruelo-granville2007} asserts that $|A + A| \gg_\varepsilon |A|^{2 - \varepsilon}$ for every $\varepsilon > 0$. By Landau's theorem~\cite{landau1908}, the consecutive square set $A_k = \{1^2, 2^2, \dots, k^2\}$ satisfies $|A_k + A_k| \asymp k^2 / \sqrt{\log k}$, so the exponent $2$ in Ruzsa's conjecture is optimal.
+
+Unconditional lower bounds on $|A + A|$ for $A \subset \Sq$ combine structural Freiman theorems with the Bombieri--Zannier upper bound $Q(N) \ll_\varepsilon N^{3/5 + \varepsilon}$ on the maximum number of squares in an $N$-term arithmetic progression~\cite{bombieri-zannier2002}. Bourgain~\cite{bourgain2001} and Chang~\cite{chang2004} established $|A + A| \gg |A| (\log |A|)^{1/3} / \log\log |A|$. Schoen~\cite{schoen2011} improved this to $|A + A| \ge |A| \exp(\Omega((\log\log |A|)^2))$, and Sanders~\cite{sanders2012} achieved $|A + A| \ge |A| \exp(\Omega((\log |A|)^{1/12 - o(1)}))$. The strongest unconditional bound is
+\[
+    |A + A| \ge |A| \exp\big(\Omega\big((\log |A|)^{1/6 - o(1)}\big)\big),
+\]
+obtained by applying the convex progression covering of Sanders and Konyagin~\cite{sanders2013} together with~\cite{bombieri-zannier2002}. Conditionally on the Bombieri--Lang conjecture, Cilleruelo and Granville~\cite{cilleruelo-granville2007} deduced $|A + A| \gg |A|^{5/4}$, and Shkredov and Solymosi~\cite{shkredov-solymosi2021} sharpened this to $|A + A| \gg |A|^{4/3} \exp(\Omega(\log^\alpha |A|))$ for every $\alpha < 1/11$.
+
+In the finite regime, define the extremal function
+\begin{equation}
+    g(k) \coloneqq \min\big\{|A + A| : A \subset \Sq,\; |A| = k\big\} \qquad (k \ge 1). \label{eq:g-def}
+\end{equation}
+Our main theoretical result determines $g(k)$ exactly for $k \le 6$ and establishes a linear lower bound for all $k \ge 7$.
+
+\begin{theorem}\label{thm:main-finite}
+The finite extremal function $g(k)$ defined in~\eqref{eq:g-def} satisfies
+\begin{equation}
+    g(2) = 3, \quad g(3) = 5, \quad g(4) = 8, \quad g(5) = 12, \quad g(6) = 15, \label{eq:exact-values}
+\end{equation}
+and for every integer $k \ge 7$,
+\begin{equation}
+    g(k) \ge 3k - 2. \label{eq:linear-lower}
+\end{equation}
+\end{theorem}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the definitions and structural theorems from additive combinatorics and Diophantine geometry used in the proofs. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main-finite} in full. Section~\ref{sec:computational} summarizes the computational methodology and results for small-cardinality extremal search, bounded Boolean satisfiability certificates, large-cardinality algebraic constructions, and four-dimensional Hilbert cube searches.
+
+\section{Preliminaries and Auxiliary Results}\label{sec:prelim}
+
+\begin{definition}[Arithmetic Progressions and Squares in Progressions]\label{def:ap-q}
+For integers $a \in \Z$, $d \ge 1$, and $N \ge 1$, the $N$-term arithmetic progression with initial term $a$ and common difference $d$ is the set
+\[
+    P(a, d; N) \coloneqq \{a + j d : 0 \le j \le N - 1\}.
+\]
+The maximum number of squares contained in any $N$-term arithmetic progression is
+\begin{equation}
+    Q(N) \coloneqq \max_{\substack{a \in \Z,\, d \ge 1}} |P(a, d; N) \cap \Sq|, \label{eq:Q-def}
+\end{equation}
+with the convention $Q(0) \coloneqq 0$. For fixed $a$ and $d$, we write $Q(N; d, a) \coloneqq |P(a, d; N) \cap \Sq|$.
+\end{definition}
+
+\begin{definition}[Bi-Arithmetic Progressions and Hilbert Cubes]\label{def:biap-hilbert}
+A finite set $A \subset \Z$ is a \emph{bi-arithmetic progression} if $A = I_0 \cup I_1$ where $I_0$ and $I_1$ are arithmetic progressions having the same common difference $d \ge 1$. For an integer $d \ge 1$, a $d$-dimensional \emph{Hilbert cube} (or affine $d$-cube) is a set of the form
+\[
+    H(b_0; b_1, \dots, b_d) \coloneqq \Big\{b_0 + \sum_{i \in I} b_i : I \subseteq \{1, \dots, d\}\Big\}
+\]
+with $b_0 \in \Z$ and $b_1, \dots, b_d \ge 1$. A $d$-dimensional Hilbert cube is \emph{reduced} if $|H(b_0; b_1, \dots, b_d)| = 2^d$.
+\end{definition}
+
+We collect the classical and structural theorems needed for the proof of Theorem~\ref{thm:main-finite}.
+
+\begin{lemma}[Fermat--Euler]\label{lem:no-4ap}
+Every $4$-term arithmetic progression of integers contains at most three squares; equivalently, $Q(4) = 3$.
+\end{lemma}
+
+\begin{lemma}[Freiman's $3k-4$ and $3k-3$ Theorems~\cite{freiman1959,jin2014}]\label{lem:freiman}
+Let $A \subset \Z$ be a finite set with $|A| = k$.
+\begin{enumerate}
+    \item If $|A + A| \le 3k - 4$, then $A$ is contained in an arithmetic progression of length at most $|A + A| - k + 1$.
+    \item If $k \ge 7$ and $|A + A| = 3k - 3$, then either $A$ is contained in an arithmetic progression of length at most $2k - 1$, or $A$ is a bi-arithmetic progression.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Gonz\'alez-Jim\'enez and Xarles~\cite{gonzalez-xarles2014}]\label{lem:gx}
+For every integer $N$ with $6 \le N \le 52$, the quantity $Q(N)$ defined in~\eqref{eq:Q-def} satisfies
+\[
+    Q(N) = Q(N; 24, 1) = \big|\{0 \le j \le N - 1 : 24j + 1 \in \Sq\}\big|.
+\]
+In particular, $Q(7) = 4$, $Q(9) = 5$, and $Q(13) = 6$.
+\end{lemma}
+
+\begin{remark}
+Because $24j + 1 \in \Sq$ holds if and only if $24j + 1 = x^2$ for an integer $x \ge 1$ with $\gcd(x, 6) = 1$, evaluating $Q(N; 24, 1)$ reduces to counting integers $x \in [1, \lfloor\sqrt{24(N-1)+1}\rfloor]$ coprime to $6$. Furthermore,~\cite{gonzalez-xarles2014} permits $0 = 0^2$ in the progression, matching our convention $\Sq = \{n^2 : n \in \N\}$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main-finite}}\label{sec:proofs}
+
+We divide the proof of Theorem~\ref{thm:main-finite} into three propositions: the base values $k \in \{2, 3, 4\}$, the exact evaluations $g(5) = 12$ and $g(6) = 15$, and the linear lower bound for $k \ge 7$.
+
+\begin{proposition}\label{prop:small-234}
+The extremal function satisfies $g(2) = 3$, $g(3) = 5$, and $g(4) = 8$.
+\end{proposition}
+
+\begin{proof}
+We proceed by combining the elementary sumset lower bound $|A + A| \ge 2|A| - 1$ with Lemma~\ref{lem:no-4ap} and explicit constructions.
+For any $A \subset \Z$ of size $k$, ordering $A = \{a_1 < \dots < a_k\}$ produces the $2k - 1$ strictly increasing sums $a_1 + a_1 < a_1 + a_2 < \dots < a_1 + a_k < a_2 + a_k < \dots < a_k + a_k$, with equality if and only if $A$ is an arithmetic progression.
+
+For $k = 2$, the bound gives $g(2) \ge 3$, attained by $A = \{0^2, 1^2\}$ with $A + A = \{0, 1, 2\}$.
+For $k = 3$, the bound gives $g(3) \ge 5$, attained by the $3$-term arithmetic progression $A = \{1^2, 5^2, 7^2\} = \{1, 25, 49\}$ with $A + A = \{2, 26, 50, 74, 98\}$.
+For $k = 4$, equality $|A + A| = 7$ would force $A$ to be a $4$-term arithmetic progression of squares, contradicting Lemma~\ref{lem:no-4ap}. Hence $g(4) \ge 8$. The witness $A = \{7^2, 13^2, 17^2, 23^2\} = \{49 + 120j : j \in \{0, 1, 2, 4\}\}$ satisfies
+\[
+    A + A = \{98 + 120m : m \in \{0, 1, 2, 3, 4, 5, 6, 8\}\},
+\]
+so $|A + A| = 8$ and therefore $g(4) = 8$.
+\end{proof}
+
+\begin{proposition}\label{prop:exact-56}
+The extremal function satisfies $g(5) = 12$ and $g(6) = 15$.
+\end{proposition}
+
+\begin{proof}
+We argue by contradiction for the lower bounds using Lemma~\ref{lem:freiman}(1) and Lemma~\ref{lem:gx}, followed by direct verification of extremal witnesses.
+
+Suppose first that $A \subset \Sq$ satisfies $|A| = 5$ and $|A + A| \le 11 = 3(5) - 4$. By Lemma~\ref{lem:freiman}(1), $A$ is contained in an arithmetic progression of length at most $11 - 5 + 1 = 7$. Lemma~\ref{lem:gx} gives $Q(7) = Q(7; 24, 1) = |\{1, 5, 7, 11\}| = 4 < 5$, a contradiction. Thus $g(5) \ge 12$. To establish equality, take
+\[
+    A_5 \coloneqq \{1^2, 7^2, 11^2, 13^2, 17^2\} = \{1 + 24j : j \in \{0, 2, 5, 7, 12\}\}.
+\]
+The index sumset is
+\[
+    \{0, 2, 5, 7, 12\} + \{0, 2, 5, 7, 12\} = \{0, 2, 4, 5, 7, 9, 10, 12, 14, 17, 19, 24\},
+\]
+which has cardinality $12$. Hence $|A_5 + A_5| = 12$ and $g(5) = 12$.
+
+Suppose next that $A \subset \Sq$ satisfies $|A| = 6$ and $|A + A| \le 14 = 3(6) - 4$. By Lemma~\ref{lem:freiman}(1), $A$ is contained in an arithmetic progression of length at most $14 - 6 + 1 = 9$. Lemma~\ref{lem:gx} yields $Q(9) = Q(9; 24, 1) = |\{1, 5, 7, 11, 13\}| = 5 < 6$, a contradiction. Thus $g(6) \ge 15$. For the upper bound, define
+\[
+    A_6 \coloneqq \{1^2, 23^2, 29^2, 37^2, 41^2, 47^2\} = \{1, 841, 1681\} + \{0, 528\}.
+\]
+Every element of $A_6$ is a square since $1 + 528 = 23^2$, $841 + 528 = 37^2$, and $1681 + 528 = 47^2$. Because $\{1, 841, 1681\} = \{1 + 840i : i \in \{0, 1, 2\}\}$, the sumset satisfies
+\[
+    A_6 + A_6 = \{2 + 840i + 528j : 0 \le i \le 4,\; 0 \le j \le 2\},
+\]
+whence $|A_6 + A_6| \le 5 \cdot 3 = 15$. Combining both inequalities gives $g(6) = 15$.
+\end{proof}
+
+\begin{proposition}\label{prop:linear-lower}
+For every integer $k \ge 7$, we have $g(k) \ge 3k - 2$.
+\end{proposition}
+
+\begin{proof}
+We proceed by contradiction, separating into the cases provided by Lemma~\ref{lem:freiman} and applying a block-partition inequality modulo~$13$.
+
+Suppose that $A \subset \Sq$ satisfies $|A| = k \ge 7$ and $|A + A| \le 3k - 3$. By Lemma~\ref{lem:freiman}, at least one of the following two structural alternatives holds:
+\begin{enumerate}
+    \item $A = I_0 \cup I_1$ is a bi-arithmetic progression;
+    \item $A$ is contained in an arithmetic progression of length at most $2k - 1$.
+\end{enumerate}
+
+In case~(1), the pigeonhole principle implies $\max(|I_0|, |I_1|) \ge \lceil k/2 \rceil \ge \lceil 7/2 \rceil = 4$. Thus $A$ contains a $4$-term arithmetic progression of squares, contradicting Lemma~\ref{lem:no-4ap}.
+
+In case~(2), it suffices to show that $Q(2k - 1) < k$ for every $k \ge 7$. We consider two ranges for $N \coloneqq 2k - 1$.
+
+\emph{Range $7 \le k \le 26$ ($13 \le N \le 51$).} By Lemma~\ref{lem:gx}, $Q(2k - 1) = Q(2k - 1; 24, 1)$. For $k = 7$, we have $N = 13$ and $Q(13; 24, 1) = 6 < 7$. For $8 \le k \le 26$, every integer $x \ge 1$ with $x^2 \le 24(2k - 2) + 1 = 48k - 47$ and $\gcd(x, 6) = 1$ lies in the interval $[1, \sqrt{48k - 47}]$. Among any $6$ consecutive positive integers, exactly $2$ are coprime to $6$, so the number of such integers $x$ is at most $\frac{1}{3}\sqrt{48k - 47} + 2$. For $k \ge 8$,
+\[
+    \frac{1}{3}\sqrt{48k - 47} + 2 < \sqrt{\frac{16k}{3}} + 2 < k,
+\]
+since $(k - 2)^2 - \frac{16}{3}k = k^2 - \frac{28}{3}k + 4 > 0$ for every $k \ge 9$, while for $k = 8$ ($N = 15$) we verify directly that $24(14) + 1 = 337 < 19^2$, giving $Q(15; 24, 1) = |\{1, 5, 7, 11, 13, 17\}| = 6 < 8$. Hence $Q(2k - 1) < k$ for all $7 \le k \le 26$.
+
+\emph{Range $k \ge 27$ ($N = 2k - 1 \ge 53$).} Write $N = 13m + r$ with integers $m \ge 4$ and $0 \le r \le 12$. Partitioning any $N$-term arithmetic progression into $m$ consecutive blocks of length $13$ and one final block of length $r$ yields
+\begin{equation}
+    Q(N) \le m\,Q(13) + Q(r) = 6m + Q(r), \label{eq:block-partition}
+\end{equation}
+where we used $Q(13) = 6$ from Lemma~\ref{lem:gx}. We determine $Q(r)$ for every $0 \le r \le 12$: trivially $Q(0) = 0$, $Q(1) = 1$, $Q(2) = 2$, and $Q(3) = 3$; Lemma~\ref{lem:no-4ap} gives $Q(4) = 3$ and $Q(5) \le 4$ (with equality attained by $\{7^2, 13^2, 17^2, 23^2\}$); Lemma~\ref{lem:gx} gives $Q(6) = Q(7) = 4$ and $Q(8) = Q(9) = Q(10) = Q(11) = Q(12) = 5$. Evaluating $2Q(r) - r - 1$ over $0 \le r \le 12$ produces
+\[
+    \max_{0 \le r \le 12} \big(2Q(r) - r - 1\big) = 2,
+\]
+attained at $r = 3$ and $r = 5$. Since $m \ge 4$, multiplying~\eqref{eq:block-partition} by $2$ gives
+\[
+    2Q(N) \le 12m + 2Q(r) = (13m + r + 1) + \big(2Q(r) - r - 1 - m\big) \le 2k + (2 - 4) = 2k - 2 < 2k.
+\]
+Consequently $Q(2k - 1) < k$ for all $k \ge 27$, completing the contradiction in case~(2) and establishing~\eqref{eq:linear-lower}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-finite}]
+Propositions~\ref{prop:small-234} and~\ref{prop:exact-56} establish~\eqref{eq:exact-values}, and Proposition~\ref{prop:linear-lower} establishes~\eqref{eq:linear-lower}.
+\end{proof}
+
+\section{Computational Investigations}\label{sec:computational}
+
+This section documents our computational framework across three complementary tracks. Final verified numerical tables will be populated as each computational track completes independent verification.
+
+\subsection{Small-Cardinality Extremal Search and Bounded SAT Verification}\label{sec:track1}
+
+To probe $g(k)$ for $7 \le k \le 20$, we combine two algorithms implemented in C++20 with OpenMP parallelism: an $O(k)$-incremental simulated annealing and tabu search over square sets, and a parallel congruent-number $3$-term arithmetic progression track builder. For bounded-domain exact lower bounds, we encode the decision problem
+\[
+    \exists A \subseteq \{0^2, 1^2, \dots, M^2\} \text{ such that } |A| = k \text{ and } |A + A| \le B
+\]
+into conjunctive normal form using sequential counter cardinality constraints and solve the resulting instances with the \texttt{CaDiCaL} SAT solver.
+
+Table~\ref{tab:small-k} records the current proven bounds and baseline computational witnesses; Track~1 results will expand and update entries for $k = 7, \dots, 20$ together with bounded SAT unsatisfiability certificates.
+
+\begin{table}[ht]
+\centering
+\caption{Small-cardinality extremal bounds for $g(k) = \min_{|A|=k} |A + A|$ over $A \subset \Sq$.}
+\label{tab:small-k}
+\begin{tabular}{@{}rrllc@{}}
+\toprule
+$k$ & $\{1..k\}^2$ & Bounds on $g(k)$ & Representative Witness $\sqrt{A}$ & $\log|A+A|/\log k$ \\
+\midrule
+3 & 6  & $g(3) = 5$ (exact) & $\{1, 5, 7\}$ & 1.4650 \\
+4 & 10 & $g(4) = 8$ (exact) & $\{7, 13, 17, 23\}$ & 1.5000 \\
+5 & 15 & $g(5) = 12$ (exact) & $\{1, 7, 11, 13, 17\}$ & 1.5440 \\
+6 & 21 & $g(6) = 15$ (exact) & $\{1, 23, 29, 37, 41, 47\}$ & 1.5114 \\
+7 & 27 & $19 \le g(7) \le 21$ & $\{1, 7, 11, 13, 17, 19, 23\}$ & 1.5646 \\
+8 & 34 & $22 \le g(8) \le 26$ & $\{1, 23, 29, 37, 41, 47, 67, 73\}$ & 1.5668 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Large-Cardinality Algebraic Constructions}\label{sec:track2}
+
+To study the empirical exponent $\alpha(k) = \log |A + A| / \log k$ and the Landau-normalized ratio $|A + A|\sqrt{\log k}/k^2$ at larger cardinalities $k \in \{10, 25, \dots, 2500\}$, we benchmark four algebraic families of square sets:
+\begin{enumerate}
+    \item consecutive squares $\{1^2, 2^2, \dots, k^2\}$;
+    \item modularly sieved squares with $\gcd(x, m) = 1$ for $m \in \{6, 30, 210\}$;
+    \item Gaussian-integer collision clusters generated by factoring products of primes $p \equiv 1 \pmod 4$ in $\Z[i]$;
+    \item multi-track congruent-number grids formed from parallel $3$-term arithmetic progressions of squares sharing a highly composite step $d$.
+\end{enumerate}
+Verified scaling measurements from Track~2 will be tabulated in this subsection upon completion.
+
+\subsection{Searches for Four-Dimensional Hilbert Cubes of Squares}\label{sec:track3}
+
+Solymosi~\cite{cilleruelo-granville2007} showed that if $|A + A| \ll_d |A|^{1 + 1/(2^{d-1}-1)}$, then $A$ contains reduced $d$-dimensional Hilbert cubes. Consequently, proving the non-existence of reduced $4$-dimensional Hilbert cubes in $\Sq$ would resolve Problem~\ref{prob:green60} with $c = 1/7$. While Bremner, Elsholtz, and Ulas~\cite{bremner-elsholtz-ulas2026} established that $\Sq \cap [0, N]$ contains $\gg N^{1/4}$ reduced $3$-dimensional Hilbert cubes and Dietmann and Elsholtz~\cite{dietmann-elsholtz2015} bounded the maximum dimension in $\Sq \cap [1, N]$ by $O(\log\log N)$, the existence of a single reduced $4$-dimensional Hilbert cube of squares remains open.
+
+Our parallel search decomposes a $4$-dimensional Hilbert cube $H(b_0; b_1, b_2, b_3, b_4) \subset \Sq$ into two $3$-dimensional Hilbert cubes $H(b_0; b_1, b_2, b_3)$ and $H(b_0 + b_4; b_1, b_2, b_3)$ sharing the step triple $(b_1, b_2, b_3)$ with $0 < b_1 < b_2 < b_3$. Verified counts of $2$- and $3$-dimensional cubes and search bounds from Track~3 will be reported here upon integration.
+
+\begin{thebibliography}{12}
+
+\bibitem{bombieri-zannier2002}
+E.~Bombieri and U.~Zannier,
+\emph{A note on squares in arithmetic progressions, II},
+Atti Accad. Naz. Lincei Cl. Sci. Fis. Mat. Natur. Rend. Lincei (9) Mat. Appl. \textbf{13} (2002), no.~2, 69--75.
+
+\bibitem{bourgain2001}
+J.~Bourgain,
+\emph{$\Lambda_p$-sets in analysis: results, problems and related aspects},
+Handbook of the Geometry of Banach Spaces, Vol.~I, North-Holland, Amsterdam, 2001, pp.~195--232.
+
+\bibitem{bremner-elsholtz-ulas2026}
+A.~Bremner, C.~Elsholtz, and M.~Ulas,
+\emph{Hilbert cubes in the squares},
+preprint, arXiv:2604.05459, 2026.
+
+\bibitem{chang2004}
+M.-C.~Chang,
+\emph{On problems of Erd\H{o}s and Rudin},
+J. Funct. Anal. \textbf{207} (2004), no.~2, 444--460.
+
+\bibitem{cilleruelo-granville2007}
+J.~Cilleruelo and A.~Granville,
+\emph{Lattice points on circles, squares in arithmetic progressions and sumsets of squares},
+Additive Combinatorics, CRM Proc. Lecture Notes \textbf{43}, Amer. Math. Soc., Providence, RI, 2007, pp.~241--262.
+
+\bibitem{dietmann-elsholtz2015}
+R.~Dietmann and C.~Elsholtz,
+\emph{Hilbert cubes in progression-free sets and in the set of squares},
+Rev. Mat. Iberoam. \textbf{31} (2015), no.~4, 1477--1498.
+
+\bibitem{freiman1959}
+G.~A.~Freiman,
+\emph{The addition of finite sets, I},
+Izv. Vyssh. Uchebn. Zaved. Mat. (1959), no.~6 (13), 202--213.
+
+\bibitem{gonzalez-xarles2014}
+E.~Gonz\'alez-Jim\'enez and X.~Xarles,
+\emph{On a conjecture of Rudin on squares in arithmetic progressions},
+LMS J. Comput. Math. \textbf{17} (2014), no.~1, 58--76.
+
+\bibitem{green-open}
+B.~Green,
+\emph{100 Open Problems},
+manuscript, University of Oxford, Problem~60, pp.~29--30.
+
+\bibitem{jin2014}
+R.~Jin,
+\emph{Freiman's inverse problem with small doubling property},
+Adv. Math. \textbf{216} (2007), no.~2, 711--752; see also arXiv:1308.0741.
+
+\bibitem{landau1908}
+E.~Landau,
+\emph{\"Uber die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate},
+Arch. Math. Phys. (3) \textbf{13} (1908), 305--312.
+
+\bibitem{sanders2012}
+T.~Sanders,
+\emph{On the Bogolyubov--Ruzsa lemma},
+Anal. PDE \textbf{5} (2012), no.~3, 627--655.
+
+\bibitem{sanders2013}
+T.~Sanders,
+\emph{The structure theory of set addition revisited},
+Bull. Amer. Math. Soc. (N.S.) \textbf{50} (2013), no.~1, 93--127.
+
+\bibitem{schoen2011}
+T.~Schoen,
+\emph{Near optimal bounds in Freiman's theorem},
+Duke Math. J. \textbf{158} (2011), no.~1, 1--12.
+
+\bibitem{shkredov-solymosi2021}
+I.~D.~Shkredov and J.~Solymosi,
+\emph{The uniformity conjecture in additive combinatorics},
+SIAM J. Discrete Math. \textbf{35} (2021), no.~1, 307--321.
+
+\end{thebibliography}
+
+\end{document}
