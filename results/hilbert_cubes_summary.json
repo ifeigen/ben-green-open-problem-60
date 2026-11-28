@@ -1,0 +1,312 @@
+{
+  "problem": "Ben Green Open Problem 60 - Track 3 (Solymosi Reduced 4D Hilbert Cube of Squares Search)",
+  "definition": "H(b0; b1,...,bd) = {b0 + sum_{i in I} b_i : I subset {1..d}}, 0 < b1 < ... < bd, all 2^d vertices distinct squares in N (allowing 0^2; strictly_positive flags b0 > 0)",
+  "runtime": {
+    "omp_threads": 3,
+    "total_elapsed_sec": 87.337,
+    "peak_rss_mb": 122.703
+  },
+  "certified_bounds": {
+    "exhaustive_2d_3d_4d_max_root": 12000,
+    "exhaustive_2d_3d_4d_max_square": 144000000,
+    "exhaustive_4d_max_root": 75000,
+    "exhaustive_4d_max_square": 5625000000,
+    "unbounded_4d_min_step_b1_certified": 40000000,
+    "reduced_4d_cubes_found_total": 0
+  },
+  "phase1_exhaustive_census": {
+    "max_root": 12000,
+    "count_2d_total": 72952832,
+    "count_2d_strictly_positive": 72937512,
+    "count_3d_total": 3542,
+    "count_3d_strictly_positive": 3542,
+    "count_3d_primitive": 1208,
+    "count_3d_with_zero_base_perfect_cuboids": 0,
+    "count_4d_total": 0,
+    "count_4d_strictly_positive": 0,
+    "unbounded_4d_extensions_checked_3d_cubes": 3542,
+    "unbounded_4d_extensions_found": 0,
+    "elapsed_sec": 3.005
+  },
+  "phase2_deep_4d_exhaustive": {
+    "max_root": 75000,
+    "b1_range_scanned": 1406249998,
+    "b1_candidates_ge8_reps": 30199677,
+    "count_4d_total": 0,
+    "elapsed_sec": 52.235
+  },
+  "phase3_unbounded_smallest_step_4d": {
+    "max_b1": 40000000,
+    "max_possible_root_in_search": 20000000,
+    "b1_candidates_ge8_reps": 8236259,
+    "count_4d_total": 0,
+    "elapsed_sec": 18.031
+  },
+  "phase4_targeted_smooth_congruent": {
+    "targeted_b1_scanned": 400,
+    "max_b1_tested": 198986726400,
+    "max_root_reached": 49746681601,
+    "count_3d_found": 687,
+    "count_3d_primitive": 22,
+    "count_4d_found": 0,
+    "elapsed_sec": 14.063
+  },
+  "sample_3d_cubes": [
+    {
+      "dimension": 3,
+      "b0": 100,
+      "steps": [2400, 4389, 8736],
+      "roots": [10, 50, 67, 83, 94, 106, 115, 125],
+      "max_root": 125,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 2116,
+      "steps": [5280, 9765, 12768],
+      "roots": [46, 86, 109, 122, 131, 142, 157, 173],
+      "max_root": 173,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 4,
+      "steps": [4485, 7392, 20160],
+      "roots": [2, 67, 86, 109, 142, 157, 166, 179],
+      "max_root": 179,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 400,
+      "steps": [9600, 17556, 34944],
+      "roots": [20, 100, 134, 166, 188, 212, 230, 250],
+      "max_root": 250,
+      "strictly_positive": true,
+      "primitive": false
+    },
+    {
+      "dimension": 3,
+      "b0": 3844,
+      "steps": [7392, 16320, 45885],
+      "roots": [62, 106, 142, 166, 223, 239, 257, 271],
+      "max_root": 271,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 3844,
+      "steps": [8925, 23712, 36960],
+      "roots": [62, 113, 166, 191, 202, 223, 254, 271],
+      "max_root": 271,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 169,
+      "steps": [10440, 15960, 62832],
+      "roots": [13, 103, 127, 163, 251, 271, 281, 299],
+      "max_root": 299,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 8464,
+      "steps": [21120, 39060, 51072],
+      "roots": [92, 172, 218, 244, 262, 284, 314, 346],
+      "max_root": 346,
+      "strictly_positive": true,
+      "primitive": false
+    },
+    {
+      "dimension": 3,
+      "b0": 16,
+      "steps": [17940, 29568, 80640],
+      "roots": [4, 134, 172, 218, 284, 314, 332, 358],
+      "max_root": 358,
+      "strictly_positive": true,
+      "primitive": false
+    },
+    {
+      "dimension": 3,
+      "b0": 25,
+      "steps": [32736, 46200, 54264],
+      "roots": [5, 181, 215, 233, 281, 295, 317, 365],
+      "max_root": 365,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 900,
+      "steps": [21600, 39501, 78624],
+      "roots": [30, 150, 201, 249, 282, 318, 345, 375],
+      "max_root": 375,
+      "strictly_positive": true,
+      "primitive": false
+    },
+    {
+      "dimension": 3,
+      "b0": 4,
+      "steps": [17952, 26565, 131040],
+      "roots": [2, 134, 163, 211, 362, 386, 397, 419],
+      "max_root": 419,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 11449,
+      "steps": [18480, 28152, 127680],
+      "roots": [107, 173, 199, 241, 373, 397, 409, 431],
+      "max_root": 431,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 3481,
+      "steps": [25080, 65688, 93240],
+      "roots": [59, 169, 263, 307, 311, 349, 403, 433],
+      "max_root": 433,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 961,
+      "steps": [38640, 57120, 99528],
+      "roots": [31, 199, 241, 311, 317, 373, 397, 443],
+      "max_root": 443,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 343396,
+      "steps": [1051365, 1331040, 29752800],
+      "roots": [586, 1181, 1294, 1651, 5486, 5581, 5606, 5699],
+      "max_root": 5699,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 872356,
+      "steps": [2106720, 3462368, 4468365],
+      "roots": [934, 1726, 2082, 2311, 2538, 2729, 2967, 3303],
+      "max_root": 3303,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 24649,
+      "steps": [1054872, 2156880, 4542120],
+      "roots": [157, 1039, 1477, 1799, 2137, 2371, 2593, 2789],
+      "max_root": 2789,
+      "strictly_positive": true,
+      "primitive": true
+    }
+  ],
+  "sample_large_root_3d_cubes": [
+    {
+      "dimension": 3,
+      "b0": 12385464100,
+      "steps": [112470758400, 4955970834261, 5554109208864],
+      "roots": [111290, 353350, 2228981, 2254069, 2359342, 2383058, 3243835, 3261125],
+      "max_root": 3261125,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 5788014241,
+      "steps": [60117657600, 130875288159, 6737171937600],
+      "roots": [76079, 256721, 369680, 443600, 2596721, 2608271, 2621800, 2633240],
+      "max_root": 2633240,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 18700289001,
+      "steps": [39684284640, 2458023396120, 3751650055120],
+      "roots": [136749, 241629, 1573761, 1586319, 1941739, 1951931, 2495671, 2503609],
+      "max_root": 2503609,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 38063229604,
+      "steps": [95233320000, 868958720525, 2074453672896],
+      "roots": [195098, 365098, 952377, 1001127, 1453450, 1485850, 1726695, 1754055],
+      "max_root": 1754055,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 2656371600,
+      "steps": [108752716800, 339757024321, 2471207042304],
+      "roots": [51540, 333780, 585161, 671689, 1572852, 1607052, 1677385, 1709495],
+      "max_root": 1709495,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 2157138025,
+      "steps": [68282676000, 594282429000, 1110996575696],
+      "roots": [46445, 265405, 772295, 815305, 1055061, 1086939, 1306689, 1332561],
+      "max_root": 1332561,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 3407290384,
+      "steps": [77119257600, 350817657840, 1149662773337],
+      "roots": [58372, 283772, 595168, 656768, 1073811, 1109139, 1226331, 1257381],
+      "max_root": 1257381,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 6301343161,
+      "steps": [56886036480, 452428528455, 1008789162128],
+      "roots": [79381, 251371, 677296, 718064, 1007517, 1035363, 1211412, 1234668],
+      "max_root": 1234668,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 228276595089,
+      "steps": [195754890240, 495672530815, 502199597952],
+      "roots": [477783, 651177, 850852, 854679, 959012, 962409, 1107316, 1192436],
+      "max_root": 1192436,
+      "strictly_positive": true,
+      "primitive": true
+    },
+    {
+      "dimension": 3,
+      "b0": 9387865881,
+      "steps": [49729680000, 151962973344, 642070971019],
+      "roots": [96891, 243141, 401685, 459435, 807130, 837370, 896338, 923662],
+      "max_root": 923662,
+      "strictly_positive": true,
+      "primitive": true
+    }
+  ],
+  "found_4d_cubes": [
+  ]
+}
