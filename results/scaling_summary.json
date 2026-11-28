@@ -1,0 +1,377 @@
+{
+  "metadata": {
+    "generated_utc": "2026-11-28T20:32:02Z",
+    "python_version": "3.13.5",
+    "evaluator_mode": "cpp_exact_128bit",
+    "k_values": [
+      10,
+      25,
+      50,
+      100,
+      250,
+      500,
+      1000,
+      2500,
+      5000,
+      10000
+    ],
+    "congruent_max_k": 2500,
+    "congruent_curve_n0": 29274,
+    "families": [
+      "consecutive",
+      "mod6_gcd",
+      "mod30_gcd",
+      "mod210_gcd",
+      "gaussian_single_N",
+      "gaussian_multi_N",
+      "gaussian_multi_N_sieved",
+      "congruent_3ap_tracks"
+    ]
+  },
+  "best_by_k": {
+    "10": {
+      "best_family": "congruent_3ap_tracks",
+      "category": "congruent_grid",
+      "sumset_size": 40,
+      "additive_energy": 322,
+      "landau_ratio": 0.606971,
+      "alpha_k": 1.60206,
+      "consecutive_sumset_size": 52,
+      "ratio_vs_consecutive": 0.769231
+    },
+    "25": {
+      "best_family": "congruent_3ap_tracks",
+      "category": "congruent_grid",
+      "sumset_size": 205,
+      "additive_energy": 2377,
+      "landau_ratio": 0.588472,
+      "alpha_k": 1.653686,
+      "consecutive_sumset_size": 275,
+      "ratio_vs_consecutive": 0.745455
+    },
+    "50": {
+      "best_family": "congruent_3ap_tracks",
+      "category": "congruent_grid",
+      "sumset_size": 747,
+      "additive_energy": 10070,
+      "landau_ratio": 0.590992,
+      "alpha_k": 1.691213,
+      "consecutive_sumset_size": 998,
+      "ratio_vs_consecutive": 0.748497
+    },
+    "100": {
+      "best_family": "congruent_3ap_tracks",
+      "category": "congruent_grid",
+      "sumset_size": 2905,
+      "additive_energy": 41152,
+      "landau_ratio": 0.623403,
+      "alpha_k": 1.731573,
+      "consecutive_sumset_size": 3678,
+      "ratio_vs_consecutive": 0.789831
+    },
+    "250": {
+      "best_family": "congruent_3ap_tracks",
+      "category": "congruent_grid",
+      "sumset_size": 17680,
+      "additive_energy": 261202,
+      "landau_ratio": 0.664705,
+      "alpha_k": 1.771305,
+      "consecutive_sumset_size": 20921,
+      "ratio_vs_consecutive": 0.845084
+    },
+    "500": {
+      "best_family": "mod30_gcd",
+      "category": "modular_sieved",
+      "sumset_size": 67966,
+      "additive_energy": 1281324,
+      "landau_ratio": 0.677733,
+      "alpha_k": 1.790421,
+      "consecutive_sumset_size": 78901,
+      "ratio_vs_consecutive": 0.861409
+    },
+    "1000": {
+      "best_family": "mod30_gcd",
+      "category": "modular_sieved",
+      "sumset_size": 260486,
+      "additive_energy": 5514328,
+      "landau_ratio": 0.684625,
+      "alpha_k": 1.805261,
+      "consecutive_sumset_size": 299415,
+      "ratio_vs_consecutive": 0.869983
+    },
+    "2500": {
+      "best_family": "mod30_gcd",
+      "category": "modular_sieved",
+      "sumset_size": 1547992,
+      "additive_energy": 37675916,
+      "landau_ratio": 0.692794,
+      "alpha_k": 1.821624,
+      "consecutive_sumset_size": 1760720,
+      "ratio_vs_consecutive": 0.879181
+    },
+    "5000": {
+      "best_family": "mod30_gcd",
+      "category": "modular_sieved",
+      "sumset_size": 5979931,
+      "additive_energy": 160447936,
+      "landau_ratio": 0.698079,
+      "alpha_k": 1.83205,
+      "consecutive_sumset_size": 6758920,
+      "ratio_vs_consecutive": 0.884747
+    },
+    "10000": {
+      "best_family": "mod30_gcd",
+      "category": "modular_sieved",
+      "sumset_size": 23161234,
+      "additive_energy": 680729792,
+      "landau_ratio": 0.70291,
+      "alpha_k": 1.84119,
+      "consecutive_sumset_size": 26037355,
+      "ratio_vs_consecutive": 0.889539
+    }
+  },
+  "family_trends": {
+    "consecutive": {
+      "category": "consecutive",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.789062,
+      "landau_ratio_at_k_max": 0.790196,
+      "alpha_k_at_k_min": 1.716003,
+      "alpha_k_at_k_max": 1.853899,
+      "energy_norm_at_k_max": 0.646003,
+      "energy_exp_at_k_max": 2.193628,
+      "sumset_at_k_max": 26037355
+    },
+    "mod6_gcd": {
+      "category": "modular_sieved",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.682842,
+      "landau_ratio_at_k_max": 0.743024,
+      "alpha_k_at_k_min": 1.653213,
+      "alpha_k_at_k_max": 1.847216,
+      "energy_norm_at_k_max": 0.721394,
+      "energy_exp_at_k_max": 2.205612,
+      "sumset_at_k_max": 24483027
+    },
+    "mod30_gcd": {
+      "category": "modular_sieved",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.637319,
+      "landau_ratio_at_k_max": 0.70291,
+      "alpha_k_at_k_min": 1.623249,
+      "alpha_k_at_k_max": 1.84119,
+      "energy_norm_at_k_max": 0.739093,
+      "energy_exp_at_k_max": 2.208244,
+      "sumset_at_k_max": 23161234
+    },
+    "mod210_gcd": {
+      "category": "modular_sieved",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.682842,
+      "landau_ratio_at_k_max": 0.799649,
+      "alpha_k_at_k_min": 1.653213,
+      "alpha_k_at_k_max": 1.85519,
+      "energy_norm_at_k_max": 0.647015,
+      "energy_exp_at_k_max": 2.193798,
+      "sumset_at_k_max": 26348860
+    },
+    "gaussian_single_N": {
+      "category": "gaussian_cluster",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.773888,
+      "landau_ratio_at_k_max": 1.517427,
+      "alpha_k_at_k_min": 1.70757,
+      "alpha_k_at_k_max": 1.924743,
+      "energy_norm_at_k_max": 0.325688,
+      "energy_exp_at_k_max": 2.119269,
+      "sumset_at_k_max": 50000001
+    },
+    "gaussian_multi_N": {
+      "category": "gaussian_cluster",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.789062,
+      "landau_ratio_at_k_max": 1.220329,
+      "alpha_k_at_k_min": 1.716003,
+      "alpha_k_at_k_max": 1.901085,
+      "energy_norm_at_k_max": 0.340056,
+      "energy_exp_at_k_max": 2.123957,
+      "sumset_at_k_max": 40210455
+    },
+    "gaussian_multi_N_sieved": {
+      "category": "gaussian_cluster",
+      "k_min": 10,
+      "k_max": 10000,
+      "landau_ratio_at_k_min": 0.728365,
+      "landau_ratio_at_k_max": 1.026825,
+      "alpha_k_at_k_min": 1.681241,
+      "alpha_k_at_k_max": 1.88234,
+      "energy_norm_at_k_max": 0.461227,
+      "energy_exp_at_k_max": 2.157048,
+      "sumset_at_k_max": 33834404
+    },
+    "congruent_3ap_tracks": {
+      "category": "congruent_grid",
+      "k_min": 10,
+      "k_max": 2500,
+      "landau_ratio_at_k_min": 0.606971,
+      "landau_ratio_at_k_max": 0.778415,
+      "alpha_k_at_k_min": 1.60206,
+      "alpha_k_at_k_max": 1.836517,
+      "energy_norm_at_k_max": 0.539096,
+      "energy_exp_at_k_max": 2.183964,
+      "sumset_at_k_max": 1739305
+    }
+  },
+  "key_findings": [
+    "Multi-track congruent-number grids (A = B + {0, d, 2d} on E_29274) achieve the smallest |A+A| for k <= 250 because |A+A| <= (5/18)k^2 + O(k) ~ 0.2778 k^2 beats the finite-k Landau constant, whereas modularly sieved squares mod30_gcd (gcd(x, 30) = 1) overtake at k = 500 and dominate through k = 10000 (achieving |A+A|=23,161,234, L=0.7029, 0.8895x of consecutive).",
+    "Among modular sieves, gcd(x, 30) = 1 strictly outperforms both gcd(x, 6) = 1 and gcd(x, 210) = 1 at every tested k: at p = 5 (= 1 mod 4), nonzero squares {1, 4} mod 5 restrict A+A to 3 of 5 residue classes (saving (5/4)^2 * (3/5) = 15/16 < 1), whereas sieving by p = 7 (= 3 mod 4) inflates the max root by 7/6 while leaving all 6 nonzero residue classes mod 7 occupied in A+A. In fact, mod210_gcd becomes worse than consecutive squares at k in [5000, 10000] (e.g., at k=10000: 26,348,860 vs 26,037,355).",
+    "Single-norm Gaussian clusters (gaussian_single_N) achieve a small collision advantage at k = 10 (51 vs 52 for consecutive, E=270 vs 210) via k/2 pairs summing to N, but degrade rapidly toward |A+A| ~ (1/2)k^2 as k grows because forcing r_2(N) >= k requires N >= exp(Omega(log k log log k)). Bounded-norm multi-N Gaussian unions improve over single-N but still underperform consecutive and mod-30 squares; restricting multi-N Gaussian unions to gcd(x, 6) = 1 recovers most of the mod-24 concentration.",
+    "Every tested family exhibits alpha(k) = log|A+A|/log k rising monotonically toward 2 (for the asymptotically best family mod30_gcd: alpha(1000)=1.8053, alpha(2500)=1.8216, alpha(10000)=1.8412), while normalized additive energy E(A)/(k^2 log k) remains bounded O(1) (0.646 for consecutive and 0.739 for mod30_gcd at k = 10000), consistent with both Ruzsa's conjecture |A+A| >> k^(2-eps) and Chang's energy conjecture E(A) << k^(2+eps)."
+  ],
+  "sample_witnesses_k10": {
+    "consecutive": {
+      "k": 10,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sumset_size": 52,
+      "additive_energy": 210
+    },
+    "mod6_gcd": {
+      "k": 10,
+      "roots": [
+        1,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        25,
+        29
+      ],
+      "sumset_size": 45,
+      "additive_energy": 266
+    },
+    "mod30_gcd": {
+      "k": 10,
+      "roots": [
+        1,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37
+      ],
+      "sumset_size": 42,
+      "additive_energy": 286
+    },
+    "mod210_gcd": {
+      "k": 10,
+      "roots": [
+        1,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41
+      ],
+      "sumset_size": 45,
+      "additive_energy": 266
+    },
+    "gaussian_single_N": {
+      "k": 10,
+      "roots": [
+        7,
+        14,
+        22,
+        25,
+        41,
+        62,
+        70,
+        71,
+        73,
+        74
+      ],
+      "sumset_size": 51,
+      "additive_energy": 270
+    },
+    "gaussian_multi_N": {
+      "k": 10,
+      "roots": [
+        1,
+        5,
+        6,
+        8,
+        10,
+        15,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sumset_size": 52,
+      "additive_energy": 222
+    },
+    "gaussian_multi_N_sieved": {
+      "k": 10,
+      "roots": [
+        1,
+        5,
+        19,
+        23,
+        25,
+        29,
+        37,
+        41,
+        43,
+        47
+      ],
+      "sumset_size": 48,
+      "additive_energy": 262
+    },
+    "congruent_3ap_tracks": {
+      "k": 10,
+      "roots": [
+        69410,
+        87285,
+        132550,
+        142725,
+        149358,
+        174130,
+        181995,
+        187242,
+        218658,
+        424590
+      ],
+      "common_step_d": 12751754400,
+      "congruent_n0": 29274,
+      "sumset_size": 40,
+      "additive_energy": 322
+    }
+  }
+}
