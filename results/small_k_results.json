@@ -1,0 +1,199 @@
+{
+  "metadata": {
+    "problem": "Ben Green Open Problem 60 (Small-k Square Sumset Frontier, allowing 0^2)",
+    "threads": 3,
+    "track_m_max": 3000,
+    "sa_seconds": 65.00,
+    "elapsed_seconds": 68.42,
+    "track_stats": {
+      "primitive_tracks": 1824231,
+      "congruent_groups": 6504,
+      "extended_4tuple_tracks": 3,
+      "grid_3x2_plus1_hits_19": 1,
+      "grid_3x2_plus1_hits_20": 1,
+      "dual_4tuple_hits_24_25": 0
+    }
+  },
+  "records": [
+    {
+      "k": 3,
+      "proven_lower_bound": 5,
+      "consecutive_sumset_size": 6,
+      "sumset_size": 5,
+      "additive_energy": 19,
+      "exponent": 1.464974,
+      "method": "baseline_mod24",
+      "roots": [1, 5, 7]
+    },
+    {
+      "k": 4,
+      "proven_lower_bound": 8,
+      "consecutive_sumset_size": 10,
+      "sumset_size": 8,
+      "additive_energy": 36,
+      "exponent": 1.500000,
+      "method": "seed_known",
+      "roots": [7, 13, 17, 23]
+    },
+    {
+      "k": 5,
+      "proven_lower_bound": 12,
+      "consecutive_sumset_size": 15,
+      "sumset_size": 12,
+      "additive_energy": 65,
+      "exponent": 1.543959,
+      "method": "baseline_mod30",
+      "roots": [1, 7, 11, 13, 17]
+    },
+    {
+      "k": 6,
+      "proven_lower_bound": 15,
+      "consecutive_sumset_size": 21,
+      "sumset_size": 15,
+      "additive_energy": 114,
+      "exponent": 1.511392,
+      "method": "seed_known",
+      "roots": [1, 23, 29, 37, 41, 47]
+    },
+    {
+      "k": 7,
+      "proven_lower_bound": 19,
+      "consecutive_sumset_size": 27,
+      "sumset_size": 19,
+      "additive_energy": 163,
+      "exponent": 1.513142,
+      "method": "track_3x2_plus1_exact19",
+      "roots": [23, 205, 289, 373, 425, 527, 565]
+    },
+    {
+      "k": 8,
+      "proven_lower_bound": 22,
+      "consecutive_sumset_size": 34,
+      "sumset_size": 26,
+      "additive_energy": 200,
+      "exponent": 1.566813,
+      "method": "seed_known",
+      "roots": [1, 11, 23, 29, 31, 37, 41, 47]
+    },
+    {
+      "k": 9,
+      "proven_lower_bound": 25,
+      "consecutive_sumset_size": 42,
+      "sumset_size": 30,
+      "additive_energy": 285,
+      "exponent": 1.547952,
+      "method": "sa_full_M150",
+      "roots": [2, 46, 58, 74, 82, 94, 97, 113, 127]
+    },
+    {
+      "k": 10,
+      "proven_lower_bound": 28,
+      "consecutive_sumset_size": 52,
+      "sumset_size": 37,
+      "additive_energy": 346,
+      "exponent": 1.568202,
+      "method": "track_3x2plus1_fermat",
+      "roots": [1794, 15990, 22542, 29094, 33150, 41106, 44070, 65365, 71525, 77195]
+    },
+    {
+      "k": 11,
+      "proven_lower_bound": 31,
+      "consecutive_sumset_size": 61,
+      "sumset_size": 45,
+      "additive_energy": 411,
+      "exponent": 1.587502,
+      "method": "sa_full_M150",
+      "roots": [2, 11, 46, 58, 59, 74, 82, 94, 97, 113, 127]
+    },
+    {
+      "k": 12,
+      "proven_lower_bound": 34,
+      "consecutive_sumset_size": 72,
+      "sumset_size": 50,
+      "additive_energy": 532,
+      "exponent": 1.574314,
+      "method": "track_multitrack_3ap",
+      "roots": [245, 4870, 12495, 14406, 14875, 15650, 19425, 20706, 21035, 21590, 24465, 25494]
+    },
+    {
+      "k": 13,
+      "proven_lower_bound": 37,
+      "consecutive_sumset_size": 83,
+      "sumset_size": 60,
+      "additive_energy": 605,
+      "exponent": 1.596267,
+      "method": "track_3x2plus1_fermat",
+      "roots": [477204, 4253340, 5996172, 7739004, 8817900, 10934196, 11722620, 17387090, 19025650, 20533870, 22909965, 24177075, 25381005]
+    },
+    {
+      "k": 14,
+      "proven_lower_bound": 40,
+      "consecutive_sumset_size": 94,
+      "sumset_size": 69,
+      "additive_energy": 698,
+      "exponent": 1.604401,
+      "method": "track_multitrack_3ap",
+      "roots": [11478, 17042, 33717, 40389, 65742, 66938, 72987, 76299, 92262, 93118, 97557, 100059, 104934, 123294]
+    },
+    {
+      "k": 15,
+      "proven_lower_bound": 43,
+      "consecutive_sumset_size": 108,
+      "sumset_size": 75,
+      "additive_energy": 855,
+      "exponent": 1.594316,
+      "method": "track_multitrack_3ap",
+      "roots": [11478, 17042, 33717, 40389, 65742, 66938, 72987, 76299, 92262, 93118, 97557, 100059, 104934, 123294, 139254]
+    },
+    {
+      "k": 16,
+      "proven_lower_bound": 46,
+      "consecutive_sumset_size": 122,
+      "sumset_size": 88,
+      "additive_energy": 940,
+      "exponent": 1.614858,
+      "method": "track_3x2plus1_fermat",
+      "roots": [37585064244, 334997311740, 472264502892, 608394755514, 609531694044, 694506621900, 860383883814, 861188211156, 923285273820, 1053744122886, 1369424595490, 1498479219650, 1617268135070, 1804411753365, 1904210604075, 1999033334805]
+    },
+    {
+      "k": 17,
+      "proven_lower_bound": 49,
+      "consecutive_sumset_size": 135,
+      "sumset_size": 98,
+      "additive_energy": 1061,
+      "exponent": 1.618292,
+      "method": "track_multitrack_3ap",
+      "roots": [16908, 983940, 1972092, 2124510, 2203860, 2627060, 2788908, 2898690, 2957340, 3284860, 3505890, 3831340, 4972830, 5349570, 5701470, 5705265, 6036465]
+    },
+    {
+      "k": 18,
+      "proven_lower_bound": 52,
+      "consecutive_sumset_size": 151,
+      "sumset_size": 105,
+      "additive_energy": 1254,
+      "exponent": 1.610160,
+      "method": "track_multitrack_3ap",
+      "roots": [16908, 983940, 1972092, 2124510, 2203860, 2627060, 2788908, 2898690, 2957340, 3284860, 3505890, 3831340, 4972830, 5349570, 5701470, 5705265, 6036465, 6350415]
+    },
+    {
+      "k": 19,
+      "proven_lower_bound": 55,
+      "consecutive_sumset_size": 165,
+      "sumset_size": 121,
+      "additive_energy": 1351,
+      "exponent": 1.628762,
+      "method": "track_3x2plus1_fermat",
+      "roots": [9995710250627556, 89092200059941260, 125598272279624508, 161801976834192786, 162104344499307756, 184703341587683100, 228818233516449486, 229032143568727044, 245546795287155180, 280242195737408814, 364197101745970010, 398519049986697850, 430110843253731430, 479881501395668385, 506422905943142175, 531640916358054945, 1846553252694855978, 1853628015358013622, 1860675878169603222]
+    },
+    {
+      "k": 20,
+      "proven_lower_bound": 58,
+      "consecutive_sumset_size": 183,
+      "sumset_size": 132,
+      "additive_energy": 1500,
+      "exponent": 1.629919,
+      "method": "track_multitrack_3ap",
+      "roots": [527988, 783932, 1550982, 1857894, 3024132, 3079148, 3357402, 3509754, 4244052, 4283428, 4487622, 4602714, 4826964, 5671524, 6405684, 13100244, 13434396, 13760436, 50703819, 50791179]
+    }
+  ]
+}
