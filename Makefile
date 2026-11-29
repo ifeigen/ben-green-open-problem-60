@@ -33,7 +33,7 @@ search: $(SEARCH_BIN) | $(RESULTS_DIR)
 	./$(SEARCH_BIN)
 
 sat-verify: | $(RESULTS_DIR)
-	$(PYTHON) $(SRC_DIR)/sat_small_sumset.py
+	$(PYTHON) $(SRC_DIR)/sat_small_sumset.py --run-suite
 
 benchmark: $(EVAL_BIN) | $(RESULTS_DIR)
 	$(PYTHON) $(SRC_DIR)/benchmark_constructions.py
@@ -45,6 +45,7 @@ test:
 	$(PYTHON) -m unittest discover -s tests -v
 
 paper:
+	cd $(PAPER_DIR) && $(PDFLATEX) -interaction=nonstopmode -halt-on-error $(PAPER_BASE).tex
 	cd $(PAPER_DIR) && $(PDFLATEX) -interaction=nonstopmode -halt-on-error $(PAPER_BASE).tex
 	cd $(PAPER_DIR) && $(PDFLATEX) -interaction=nonstopmode -halt-on-error $(PAPER_BASE).tex
 

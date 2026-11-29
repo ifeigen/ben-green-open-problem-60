@@ -120,7 +120,7 @@ make all
 # Run the independent Python verification suite (16/16 tests)
 make test
 
-# Compile only the LaTeX manuscript (two passes)
+# Compile only the LaTeX manuscript (zero-warning build)
 make paper
 
 # Run Track 1 small-k search and bounded CaDiCaL SAT verification
