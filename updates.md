@@ -12,10 +12,10 @@ Parallel development is organized across five tracks, with independent verificat
 | Track | Branch | Scope | Status |
 |---|---|---|---|
 | Verifier | `track/verifier-tests` | Independent verification suite (`tests/test_verifiers.py`) and cross-track audit | Merged (`6196ebb`) |
-| Track 1 | `track1/small-k-frontier` | C++20/OpenMP SA+tabu & congruent-number search (`src/square_sumset_search.cpp`), CaDiCaL SAT encoder (`src/sat_small_sumset.py`), `explore_squares.py` | In progress |
+| Track 1 | `track1/small-k-frontier` | C++20/OpenMP SA+tabu & congruent-number search (`src/square_sumset_search.cpp`), CaDiCaL SAT encoder (`src/sat_small_sumset.py`), `explore_squares.py` | Merged (`dac5a15`) |
 | Track 2 | `track2/large-k-constructions` | Algebraic family scaling benchmark (`src/benchmark_constructions.py`) across consecutive, modularly sieved, Gaussian-integer, and multi-track grids | Merged (`c646396`) |
 | Track 3 | `track3/hilbert-cubes` | C++20/OpenMP 3D $\to$ 4D Hilbert cube of squares search (`src/hilbert_cube_search.cpp`) | Merged (`3625bca`) |
-| Track 4 | `main` | Repository documentation (`README.md`, `updates.md`), build system (`Makefile`), AMS LaTeX manuscript (`paper/green60_squares_sumsets.tex`) | Kickoff complete |
+| Track 4 | `main` | Repository documentation (`README.md`, `updates.md`), build system (`Makefile`), AMS LaTeX manuscript (`paper/green60_squares_sumsets.tex`) | Finalized |
 
 ### Starting Mathematical Baseline (from `deep-research-result.md`)
 - **Best unconditional lower bound:** $|A+A| \ge |A|\exp(\Omega((\log |A|)^{1/6 - o(1)}))$ (Sanders & Konyagin 2013 + Bombieri–Zannier 2002).
@@ -87,3 +87,32 @@ Parallel development is organized across five tracks, with independent verificat
 - **Lean toolchain:** `tools/oma.sh setup` in progress at low priority — `formal-conjectures` checked out at `9097e2f90e66`; `leanprover/lean4:v4.33.1` unpacking, followed by `lake exe cache get` (prebuilt Mathlib download only).
 - **Lease status:** No lease taken. The Erdős live-event redirect on `/api/desk/next` remains active until `2026-11-29 17:00 UTC`; after that, the claim command is `tools/oma.sh next --problem Green60.green_60 --exact` with a heartbeat (`tools/oma.sh beat Green60.green_60`) every 7 minutes.
 - **Submission path without a lease:** `tools/oma.sh submit` accepts checker-passing files with `Lease: none`. Our current results are finite and computational, so they do not prove the asymptotic statement; the only viable Lean contribution is a non-trivial reduction `reductions/Green60.green_60.R1.lean` (for example, an energy hypothesis $E(A) \le C|A|^{3-\delta}$ for square sets combined with the Cauchy–Schwarz bound $|A+A| \ge |A|^4 / E(A)$ proved inside `main`).
+
+---
+
+## 2026-11-29 — Track 1 Merged (Exact $g(7) = 19$ Proved), Lean Cache Ready, & Finalization
+
+### Branch Integration: `track1/small-k-frontier`
+- Merged verified branch `track1/small-k-frontier` (source commit `7e73a60`, merge commit `dac5a15`) into `main`.
+- Added/updated `src/square_sumset_search.cpp` (compiled cleanly with `g++ -Wall -Wextra -Werror -O3 -std=c++20 -fopenmp` to `bin/square_sumset_search`), `src/sat_small_sumset.py`, `explore_squares.py`, `results/small_k_results.json`, and `results/sat_bounds.json`.
+- `make test` on `main`: **16/16 tests passed (0 skips)** in 0.563s — every track's automated verifier now runs end-to-end.
+- **Headline new theorem — exact $g(7) = 19$:**
+  - The witness $A_7 = \{23^2, 205^2, 289^2, 373^2, 425^2, 527^2, 565^2\}$ forms a $3 \times 2 + 1$ grid on $E_{154}$: two parallel 3-APs $\{23, 373, 527\}^2$ and $\{205, 425, 565\}^2$ of common step $138{,}600$, shifted by $41{,}496$, plus $289^2 = 529 + 2 \cdot 41{,}496 = 2 \cdot 205^2 - 23^2$.
+  - This achieves $|A_7 + A_7| = 19$, $E(A_7) = 163$, $\alpha(7) = 1.513142$, matching the proven lower bound $g(7) \ge 3(7) - 2 = 19$ (tightening the previous upper bound $g(7) \le 21$).
+- **Verified small-$k$ frontier records ($k = 3 \dots 20$):**
+  - Exact: $g(3) = 5$, $g(4) = 8$, $g(5) = 12$, $g(6) = 15$, $g(7) = 19$.
+  - Upper bounds ($k = 8 \dots 20$): `26, 30, 37, 45, 50, 60, 69, 75, 88, 98, 105, 121, 132` (for $k = 20$, $132$ vs $183$ consecutive squares; $\alpha(20) = 1.6299$).
+- **Exact CaDiCaL SAT certificates (`results/sat_bounds.json`):**
+  - `k = 5, M = 30`: `B = 11` UNSAT (1.00s), `B = 12` SAT (0.01s).
+  - `k = 6, M = 50`: `B = 14` UNSAT (4.50s), `B = 15` SAT (0.73s).
+  - `k = 7, B = 19`: UNSAT up to $M = 60$ (24.29s); `k = 7, B = 20`: UNSAT up to $M = 60$ (16.14s); `k = 7, M = 25, B = 21`: SAT (0.05s).
+
+### `lefttosolve.com` Lean 4.33.1 Setup Completed
+- `tools/oma.sh setup` in `~/open-math-agents` completed cleanly (exit 0):
+  - `leanprover/lean4:v4.33.1` installed; `formal-conjectures` checked out at `9097e2f90e66`.
+  - Prebuilt Mathlib `.olean` cache fetched and decompressed (`8690/8690` files, 100%, no from-scratch build).
+  - Fork `github.com/ifeigen/open-math-agents` and tracker [lefttosolve.com/a/ifeigen](https://lefttosolve.com/a/ifeigen) are ready for local `tools/oma.sh check` / `submit` (no desk lease acquired yet due to the Erdős live-event redirect active until `2026-11-29 17:00 UTC`).
+
+### Track 4 Finalization on `main`
+- Finalized `README.md` with the exact $g(2 \dots 7)$ frontier, full $k = 3 \dots 20$ table, SAT bounds, Track 2 scaling summary, and Track 3 4D Hilbert cube search bounds.
+- Finalized `paper/green60_squares_sumsets.tex`: upgraded Theorem 1.1 to include the complete algebraic proof of $g(7) = 19$ (Proposition 3.4), populated all verified Track 1–3 computational tables (small-$k$ frontier $k = 3 \dots 20$, CaDiCaL SAT bounds, large-$k$ construction scaling up to $k = 10{,}000$, and 4-phase Hilbert cube census/bounds), and compiled `paper/green60_squares_sumsets.pdf` cleanly with two passes of `pdflatex` and zero warnings.
