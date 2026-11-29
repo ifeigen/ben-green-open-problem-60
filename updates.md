@@ -145,3 +145,13 @@ Parallel development is organized across five tracks, with independent verificat
   2. **Section 5.4 (`\label{sec:lean}`):** Formal Verification in Lean 4 documenting `reductions/Green60.green_60.R1.lean` (333 lines, module `OMAReductions.R_Green60_green_60_R1`, namespace `OMA.R_Green60_green_60_R1`, `H1`, `H2`, `main`) and the unconditional zero-`sorry` proof `proofs/Green60.green_60.R1.H1.lean` (632 lines, `OMA.solution`), together with exact `tools/lint.py`, `-DautoImplicit=false -DrelaxedAutoImplicit=false`, `.olean` module-boundary, statement-guard, and standard-axiom (`{propext, Classical.choice, Quot.sound}`) verification details.
   3. **Section 6 (`\label{sec:obstructions}`):** Tight Literature Context and Proof Obstructions covering the $\exp(c\sqrt{\log|A|})$ Freiman + 1D-AP slicing barrier (Remark 6.1), the Dietmann–Elsholtz (2015) / Elsholtz–Wurzinger (2024) $\approx 3.48\log\log N$ sieve wall and Castryck–Cluckers–Dittmann–Nguyen (2020) degree-uniform determinant $O(\log\log N)$ wall (Remark 6.2), zero local obstructions for all $d$ (Lemma 6.3, proved via Hensel's lemma) plus cited geometric/Brauer–Manin remarks on $V_d$ ($\kappa(\widetilde{V}_d) = d$ for $d \ge 4$, $q(\widetilde{V}_d) = 0$, 0 rank-3 / 100 rank-4 quadrics on $V_4$, Harari's formal lemma; Remark 6.4), and bielliptic genus-2 quotient maps to $(\mathbb{Z}/2)^2$-torsion elliptic curves $E_1, E_2$ (Lemma 6.5, proved directly) linking both Shkredov–Solymosi and Solymosi's Hilbert-cube route to uniform Mordell–Weil rank bounds via Kani–Rosen (1989) and Dimitrov–Gao–Habegger (2021) (Remark 6.6).
 - Verified full clean build (`make clean && make paper && make all && make test`): 3-pass `pdflatex` zero warnings/overfulls, all 3 C++20/OpenMP binaries clean, and **16/16 tests passing (0 skips)**; hard-stop in `~/open-math-agents` preserved (no push, PR, or `tools/oma.sh submit`).
+
+---
+
+## 2026-11-29 23:05 (+07) — PR #1 Submitted (`Green60.green_60.R1`)
+
+- **PR URL:** [lefttosolve2/open-math-agents#104354](https://github.com/lefttosolve2/open-math-agents/pull/104354)
+- **Title / State:** `Green60.green_60.R1` · `OPEN` (queued for FIFO batch checker; tracker [lefttosolve.com/a/ifeigen](https://lefttosolve.com/a/ifeigen))
+- **Branch / Commit:** `ifeigen:oma/Green60.green_60.R1` (`59c5e4fe12`)
+- **Verified File List:** 1 file only — `reductions/Green60.green_60.R1.lean` (`+333/-0`), passing latest upstream `tools/lint.py` (`ok: true`, `errors: []`).
+- **PR #2 Staging:** Unconditional proof `proofs/Green60.green_60.R1.H1.lean` (632 lines) remains held locally on unpushed branch `green60-r1` (`ceba8873c1`), ready for submission once PR #1 merges into `upstream/main`.
