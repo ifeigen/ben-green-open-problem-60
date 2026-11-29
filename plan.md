@@ -1,162 +1,136 @@
-# Implementation Plan: Tackling Ben Green's Open Problem 60 (Sumsets of Squares)
+# Proof & Disproof Strategy Plan: Ben Green's Open Problem 60
 
-## Goal Description
+> **Strategic Pivot:** All small-$k$ extremal table, large-$k$ empirical scaling, and paper-table work from the initial plan is **stopped and archived** (completed and verified at commit `e42734e`). This plan focuses strictly on attacking **whether Ben Green's Open Problem 60 is TRUE or FALSE** via the Hilbert-cube and Diophantine-geometry frontier.
 
-Ben Green's Open Problem 60 asks whether an absolute constant $c > 0$ exists such that every finite set of squares $A \subset \mathbb{N}$ ($|A| \ge 2$) satisfies $|A + A| \ge |A|^{1+c}$. As established in [deep-research-result.md](deep-research-result.md), a direct unconditional asymptotic proof faces a hard $\exp(c\sqrt{\log |A|})$ barrier under Freiman + 1D-AP slicing and requires resolving uniform Jacobian-rank bounds to make Shkredov–Solymosi's conditional $|A|^{4/3}$ bound unconditional.
+---
 
-This plan lays out a concrete, verifiable **4-track computational + theoretical research program** tailored to our WSL Debian environment (8 CPU cores, 3.8 GiB RAM, `g++` 14.2.0, `cadical`, `python3` 3.13.5, `pdflatex`):
+## 1. Ruthless Primary-Source Diagnosis (Why No Unconditional Proof Currently Exists)
+
+Primary-source verification of **Dietmann–Elsholtz (2015, `arXiv:1510.05260`)**, **Elsholtz–Wurzinger (2024)**, **Bremner–Elsholtz–Ulas (2026, `arXiv:2604.05459`)**, **Solymosi (2007) / Cilleruelo–Granville (`math/0608109`)**, and **Shkredov–Solymosi (`2005.11559`)** establishes that **every currently known unconditional route to proving Problem 60 TRUE or FALSE hits a classical open Diophantine barrier**:
 
 ```mermaid
-flowchart LR
-    R["deep-research-result.md\n(Literature & g(2..6) Proofs)"] --> T1["Track 1: Exact Small-k Frontier\nC++20 Search + CaDiCaL SAT"]
-    R --> T2["Track 2: Large-k Scaling\nGaussian / Modular / Track Constructions"]
-    R --> T3["Track 3: Solymosi Route\n4D Hilbert Cube Search (C++20)"]
-    T1 --> T4["Track 4: Synthesis & Formal Output\nREADME + AMS LaTeX + Optional Lean 4"]
-    T2 --> T4
-    T3 --> T4
+flowchart TD
+    G60["Ben Green Problem 60\n|A+A| >= |A|^{1+c}"]
+    TRUE["Prove TRUE"] --> HC["Solymosi Route:\nFinitely many reduced d-cubes of squares (some d>=4)"]
+    TRUE --> SS["Shkredov–Solymosi Route:\nE_4(A) << |A|^4 => |A+A| >> |A|^{4/3}"]
+    FALSE["Prove FALSE"] --> BLX["Refutes Bombieri–Lang, CHM (g=2),\nand forces unbounded (Z/2)^2-torsion ranks"]
+
+    HC --> SIE["Sieve / Determinant (DE 2015, EW 2024, CCDN 2020)\nBLOCKED at d = O(log log N) [~3.48 log log N]"]
+    HC --> LOC["Local / Brauer–Manin on V_4^circ\nBLOCKED: Zero local & zero BM obstruction (Harari)"]
+    HC --> GEO["Direct Faltings / Chabauty / Descent on V_d\nBLOCKED: kappa(V_d) = d (d>=4), q(V_d) = 0 (d>=2)"]
+    HC --> RANK["Exact Sharp Barrier:\nUniform MW rank bound for (Z/2)^2-torsion E/Q\n+ Dimitrov–Gao–Habegger (2021)"]
+    SS --> RANK
 ```
+
+### Verified Obstructions
+
+1. **Why Dietmann–Elsholtz's $d = O(\log\log N)$ cannot drop to $O(1)$ via sieves or determinant methods:**
+   - Dietmann–Elsholtz (`1510.05260`) splits a $d$-cube into $C + D \subset \mathcal{S}$, applies Lemma `growth` ($|H_i| \ge (4/3)^i$, from Fermat's no-4-AP theorem), and applies Gyarmati's larger-sieve bound $\min(|C|, |D|) \le 8\log N$, giving $d \le 6.96\log\log N$.
+   - Combining **Elsholtz–Wurzinger (2024)** asymmetrically ($d_1 = O(\log\log\log N)$) immediately halves this constant to **$(1/\log(4/3) + o(1))\log\log N \approx 3.48\log\log N$** ($\approx 1.45\log\log N$ for distinct-vertex cubes).
+   - However, Gallagher's larger sieve requires $\sum_{p \le Q} \frac{\log p}{|C_p|} > \log N$, forcing $Q$ to grow with $\log N$ (even assuming the optimal Paley-clique conjecture $\nu(p) = O(\log p)$ only reaches $O(\log\log\log N)$). Likewise, degree-uniform determinant bounds (Castryck–Cluckers–Dittmann–Nguyen 2020) on $\mathcal{C}_k: Y_i^2 = X + c_i$ give $N(\mathcal{C}_k, N) \ll 2^{ck} N^{1/2^k}$, optimizing at $2^k \asymp \log N \implies |D| \ll (\log N)^c \implies d = O(\log\log N)$.
+2. **Exact geometry of the Hilbert-cube variety $V_d \subset \mathbb{P}^{2^d - 1}$:**
+   - $V_2 \cong \mathbb{P}^1 \times \mathbb{P}^1$ (rational); $V_3$ is a nodal Calabi–Yau 3-fold (explaining BEU 2026's rational surface `a1a2a3a4solution` giving $H_3(N) \gg N^{1/4}$).
+   - **Proved general-type theorem:** On the full De Concini–Procesi log resolution, **$\kappa(\widetilde{V}_d) = d$ (general type) for every $d \ge 4$** (via the $(2d+3)$-hyperplane sub-arrangement $\mathcal{B}_d \subset \mathcal{A}_d$ with discrepancies $\ge 0$ for $d \ge 5$, and the 2-step blowup over $Z \cup P_{40}$ and the 100 singular lines for $d = 4$).
+   - **Zero irregularity:** **$q(\widetilde{V}_d) = 0$ for all $d \ge 2$**, so there is no non-constant morphism from $\widetilde{V}_d$ to any curve of genus $\ge 1$ or abelian variety — blocking direct Faltings, Chabauty–Coleman, and infinite descent on $V_d$.
+   - **No rank-3 quadrics on $V_4$:** The 11-dimensional space $H^0(\mathbb{P}^{15}, \mathcal{I}_{V_4}(2)) = \mathrm{RM}(1,4)^\perp$ has minimum weight 4: **0 rank-3 quadrics** and **exactly 100 rank-4 quadrics** ($24 + 48 + 28 = 100$ parallelograms). Only the **4** coordinate hyperplanes $a_i = 0$ lift to copies of $V_3$; the 6 hyperplanes $a_i + a_j = 0$ have 12 distinct linear forms and lift to general-type 3-folds.
+3. **Zero local or Brauer–Manin obstructions:** For every finite set of primes $S$ and every $d$, $(a_0; a_1, \dots, a_d) = (1; 8P, 16P, \dots, 2^{d+2}P)$ ($P = \prod_{p \in S} p$) is locally a cube of squares everywhere in $S \cup \{\infty\}$. Approximating the smooth point $(10^2; 2400, 4389, 8736, 0) \in V_4^{\mathrm{sm}}(\mathbb{Q})$ at all places $v \le \infty$ kills $\mathrm{Br}(\widetilde{V}_4)$, and Harari's formal lemma rules out ramified obstructions in $\mathrm{Br}(V_4^\circ)$.
+4. **Sharpest Conditional Reduction (Uniform $(\mathbb{Z}/2)^2$-Torsion Ranks):**
+   - Every genus-2 curve $C_{\alpha,\beta,\gamma}: y^2 = (x^2+\alpha)(x^2+\beta)(x^2+\gamma)$ used in Solymosi's cube reduction ($\gamma = \alpha + \beta$) AND in Shkredov–Solymosi's Theorem `t:E_squares` (Lemma `l:C4_C5` and Lemma `l:incidences` Part 2) is bielliptic with $\operatorname{Jac}(C_{\alpha,\beta,\gamma}) \sim_{(2,2)} E_1 \times E_2$, where both $E_1, E_2$ have full rational 2-torsion $(\mathbb{Z}/2)^2$.
+   - Combined with **Dimitrov–Gao–Habegger (2021)**, **uniform boundedness of Mordell–Weil ranks for $(\mathbb{Z}/2)^2$-torsion elliptic curves over $\mathbb{Q}$** (current record: rank 15 by X. Li, 2026) implies $d = O(1)$, Shkredov–Solymosi's $|A+A| \gg |A|^{4/3}\exp(\Omega(\log^\alpha |A|))$, and Problem 60.
+5. **Why proving Problem 60 FALSE is equally hard:** Any counterexample family with $|A+A| = |A|^{1+o(1)}$ would simultaneously refute the Bombieri–Lang conjecture, refute Caporaso–Harris–Mazur for genus 2, prove unbounded $(\mathbb{Z}/2)^2$-torsion elliptic curve ranks over $\mathbb{Q}$, and force arbitrarily high-dimensional reduced Hilbert cubes of squares.
 
 ---
 
-## User Review Required
+## 2. User Review Required
 
 > [!IMPORTANT]
-> **Lean 4 Installation Choice:** `elan`/`lean`/`lake` are not currently installed in WSL Debian, and WSL has **3.8 GiB RAM** (3.2 GiB free). Installing Lean 4 + Mathlib4 (even with prebuilt `.olean` caches via `lake exe cache get`) can hit memory pressure during elaboration. Please confirm whether you want:
-> - **Option A (Recommended):** Skip Lean 4 for now; focus first on Tracks 1–3 (C++20, CaDiCaL SAT, Python) + AMS LaTeX (`pdflatex`), and add a lightweight Lean 4 project only if needed later.
-> - **Option B:** Install `elan` + Lean 4 in WSL and formalize `Opn.green_60` plus finite witness proofs ($g(3)\le 5, \dots, g(8)\le 26$ and $g(4)=8$).
-
-> [!NOTE]
-> **Zero-Dependency Runtime:** Python 3.13 in WSL currently has only the standard library (`numpy`/`sympy`/`pysat` are not installed). All heavy kernels in this plan use standalone **C++20 + OpenMP (`g++ -O3 -march=native -fopenmp`)** and direct DIMACS CNF piped to **`/usr/local/bin/cadical`**, keeping dependencies minimal and memory well under 3 GiB.
+> **Reality Check & Scope Approval:** Because no unconditional proof or disproof of Problem 60 exists without breaking a major open Diophantine conjecture (uniform $(\mathbb{Z}/2)^2$-torsion elliptic curve ranks / Bombieri–Lang), the plan below focuses strictly on the **three sharpest genuine advances** right at that boundary:
+> 1. **Vector A (Formal Lean 4.33.1 Reductions for `lefttosolve.com`):** Formally split `Green60.green_60` into lint-valid 2-hypothesis reductions (`R1` Solymosi Hilbert cubes + **unconditional Lean 4 proof of `R1.H1`**; `R2` Shkredov–Solymosi bielliptic genus-2 $|A|^{4/3}$ reduction) and submit PRs under `ifeigen`.
+> 2. **Vector B (Algebraic Geometry of $V_4$ & Exact Conditional Theory):** Search for or rule out low-degree rational/elliptic curves inside $V_4^\circ$ via its **100 rank-4 quadrics** (the only remaining geometric unknown that could produce an infinite family of 4D Hilbert cubes!), and write up the rigorous proofs of $\kappa(\widetilde{V}_d) = d$ ($\forall d \ge 4$), $q(\widetilde{V}_d) = 0$, the $(\mathbb{Z}/2)^2$-rank conditional theorem, and the $3.48\log\log N$ Dietmann–Elsholtz improvement.
+> 3. **Vector C (Targeted Elliptic $2\mathcal{G}$ Falsification of $H_4^\circ = \emptyset$):** Run a targeted C++20/OpenMP elliptic-curve $2\mathcal{G}$ extension search over BEU's rational surface `a1a2a3a4solution` ($X > 0$, distinct $0 < a_1 < a_2 < a_3$) to test whether **any** reduced 4D Hilbert cube of squares exists (either disproving $H_4^\circ = \emptyset$ or pushing the frontier far past BEU's $10^8$).
 
 ---
 
-## Open Questions
+## 3. Open Questions
 
-1. **Primary priority across the 4 tracks:** Should we execute all 4 tracks sequentially (starting with Track 1 small-$k$ frontier, then Track 2 large-$k$ constructions, then Track 3 4D Hilbert cubes, then Track 4 LaTeX write-up), or prioritize **Track 3 (4D Hilbert cube hunt)** or **Track 1 (exact $g(7)$)** first?
-2. **Search time budget:** For the C++20 OpenMP searches (Tracks 1 & 3), is a default budget of **1–5 minutes per run** good, or would you like long-running overnight searches prepared?
-
----
-
-## Proposed Changes
-
-### Workspace Structure (`ben-green-open-problem-60/`)
-
-```text
-ben-green-open-problem-60/
-├── README.md                        # [MODIFY] Updated chronology, frontier table, build/run docs
-├── deep-research-result.md          # Existing verified research report
-├── plan.md                          # Committed copy of this implementation plan
-├── Makefile                         # [NEW] One-command C++20 builds, benchmarks, tests, LaTeX PDF
-├── src/
-│   ├── square_sumset_search.cpp     # [NEW] Track 1: OpenMP SA/tabu + parallel congruent-number track search
-│   ├── sat_small_sumset.py          # [NEW] Track 1: DIMACS CNF encoder + CaDiCaL driver for exact bounded g(k)
-│   ├── benchmark_constructions.py   # [NEW] Track 2: Consecutive, mod-24/30/210, Gaussian-integer & track scaling
-│   └── hilbert_cube_search.cpp      # [NEW] Track 3: OpenMP 3D->4D Hilbert cube of squares search
-├── tests/
-│   └── test_verifiers.py            # [NEW] Automated verification of all witnesses, bounds, and SAT checks
-├── results/
-│   └── .gitkeep                     # [NEW] CSV/JSON outputs from benchmarks and searches
-└── paper/
-    └── green60_squares_sumsets.tex  # [NEW] Track 4: AMS LaTeX manuscript following ../latex_guideline.md
-```
+1. **Order of execution:** Should we start immediately with **Vector A** (Lean 4.33.1 `reductions/Green60.green_60.R1.lean` + unconditional proof of `R1.H1` in `~/open-math-agents`), or run **Vector B (rank-4 quadrics / curves on $V_4$)** and **Vector C (BEU $2\mathcal{G}$ 4D cube hunt)** in parallel via `/swarm`?
+2. **PR submission policy for `lefttosolve.com`:** Once `R1` (and `R1.H1`) pass `tools/lint.py` and `tools/check.sh` locally in `~/open-math-agents`, should we stop for your review before running `tools/oma.sh submit` (which opens a public GitHub PR under `ifeigen`), or submit automatically?
 
 ---
 
-### Track 1: Exact Small-$k$ Extremal Frontier ($g(k)$ for $k \le 24$)
+## 4. Proposed Changes
 
-Goal: Close the gap $19 \le g(7) \le 21$, tighten $22 \le g(8) \le 26$, and compute strong upper bounds + bounded-domain UNSAT certificates for $k = 7 \dots 24$.
+### Vector A — Lean 4.33.1 Formal Reductions (`~/open-math-agents`)
 
-#### [NEW] `src/square_sumset_search.cpp`
-- Standalone C++20 + OpenMP binary (`g++ -O3 -std=c++20 -march=native -fopenmp`).
-- Implements two complementary search modes:
-  1. **Fast incremental Simulated Annealing / Tabu Search:** Maintains a hash-count table of pairwise sums $x_i^2 + x_j^2$ so each single-element swap evaluates $\Delta |A+A|$ in $O(k)$ time (instead of $O(k^2)$ in the current Python prototype), supporting $10^7+$ swaps/sec across 8 threads.
-  2. **Parallel Congruent-Number Track Builder:** Enumerates 3-APs of squares $\{a^2, b^2, c^2\}$ grouped by common difference $d = b^2 - a^2 = c^2 - b^2$ (using the classical parametrization $d = m n (m^2 - n^2) \cdot s^2$), then greedily/combinatorially combines parallel tracks sharing step $d$ (the exact structure behind our $g(6)=15$ and $g(8)\le 26$ witnesses).
-- Outputs JSON/CSV records with exact roots, $|A+A|$, additive energy $E(A)$, and implied exponent $\alpha(k) = \frac{\log |A+A|}{\log k}$.
+Per `~/open-math-agents/tools/lint.py` (verified lines 50–60, 447–473):
+- File path: `reductions/Green60.green_60.R1.lean` (module `OMAReductions.R_Green60_green_60_R1`, namespace `OMA.R_Green60_green_60_R1`).
+- Must declare **2 to 4** non-trivial `def Hk : Prop := ...` ($\le 2000$ chars each, no cross-references, no extra `def`/`abbrev`/`structure` — lemmas are allowed) and exactly one `theorem main : H1 → ... → Hk → type_of% @Green60.green_60 := ...`.
 
-#### [NEW] `src/sat_small_sumset.py`
-- Pure Python DIMACS CNF generator invoking `/usr/local/bin/cadical` for bounded-domain exact lower bounds:
-  - Given $k$, target bound $B$, and root domain $D \subseteq \{0, 1, \dots, M\}$, encodes selection variables $x_r \in \{0,1\}$ ($\sum x_r = k$ via sequential counter cardinality encoding) and sum variables $y_s$ ($x_i \land x_j \implies y_{i^2 + j^2}$) with $\sum y_s \le B$.
-  - Used to:
-    1. Mechanically verify exact bounded UNSAT for $g(5) > 11$, $g(6) > 14$, and probe whether any $k=7$ subset with roots $\le M$ achieves $|A+A| \le 20$ (or $k=8$ achieves $\le 25$).
-    2. Validate the SAT encoding by confirming `SAT` at $B = g(k)$ and verifying the extracted model independently.
+#### [NEW] `~/open-math-agents/reductions/Green60.green_60.R1.lean`
+- **2-hypothesis Solymosi Hilbert-Cube Reduction:**
+  - `def H1 : Prop` (*Solymosi Combinatorial Extraction*): For every $d \ge 2$, $\exists C > 0$ such that any finite $A \subset \mathbb{N}$ with $|A| \ge 2$ and $|A+A| \le C |A|^{1 + 1/(2^{d-1}-1)}$ contains arbitrarily many non-degenerate $d$-dimensional Hilbert cubes with distinct vertices and positive steps $0 < b_1 < \dots < b_d$.
+  - `def H2 : Prop` (*Solymosi Diophantine Finiteness*): $\exists d \ge 4$, the set of primitive reduced non-degenerate $d$-dimensional Hilbert cubes in $\mathcal{S}$ is finite.
+  - `theorem main : H1 → H2 → type_of% @Green60.green_60`: Proves the $\gcd$-is-square reduction (dividing $(b_0; b_1,\dots,b_d)$ by the square part of $\gcd$, using the fact that the $\gcd$ of squares is a square!), finiteness $\implies$ bounded $|A|$, and small-$|A|$ bootstrap ($|A+A| \ge 2|A| - 1$) with zero `sorry`.
 
-#### [MODIFY] `explore_squares.py`
-- Keep as a lightweight pure-Python verifier/wrapper that invokes the compiled C++ binary and prints the summary table (fixing the unused `additive_energy` helper and inaccurate docstring flagged in the audit).
+#### [NEW] `~/open-math-agents/proofs/Green60.green_60.R1.H1.lean`
+- **Unconditional Lean 4 proof of `H1`:** Formalizes iterative Cauchy–Schwarz shift extraction, bad-shift exclusion ($|\mathrm{Bad}_j| \le 4^{j-1}$), and the generating-polynomial uniqueness bound $|A_{d-1}| \le 4^{d-1} + R \cdot d(d-1)$ — closing the entire combinatorial half of Solymosi's theorem mechanically!
 
----
-
-### Track 2: Large-$k$ Constructions & Scaling Benchmark ($k = 10 \dots 10{,}000$)
-
-Goal: Systematically measure $|A+A|$, additive energy $E(A)$, the Landau-normalized ratio $|A+A| \sqrt{\log k} / k^2$, and the empirical exponent $\alpha(k) = \frac{\log |A+A|}{\log k}$ across four distinct algebraic families.
-
-#### [NEW] `src/benchmark_constructions.py`
-- Implements and benchmarks four families of square sets:
-  1. **Consecutive squares:** $\{1^2, 2^2, \dots, k^2\}$.
-  2. **Modularly sieved squares:** Roots coprime to $6$ ($x^2 \equiv 1 \pmod{24}$), coprime to $30$, and coprime to $210$.
-  3. **Gaussian-integer / high-$r_2(N)$ sets:** Factor products of primes $p \equiv 1 \pmod 4$ in $\mathbb{Z}[i]$ to generate integers $N$ with maximal representation count $r_2(N) = 2^{t-1}$, and assemble $A$ from squares participating in dense collision clusters $x^2 + y^2 = N$ (plus multi-modulus unions).
-  4. **Multi-track congruent-number grids:** Unions of parallel 3-APs of squares sharing a highly composite congruent-number step $d$.
-- Writes reproducible benchmark tables to `results/constructions_scaling.csv`.
+#### [NEW] `~/open-math-agents/reductions/Green60.green_60.R2.lean`
+- **2-hypothesis Shkredov–Solymosi / Bielliptic Genus-2 Reduction:**
+  - `def H1 : Prop`: Uniform boundedness of Mordell–Weil ranks for $(\mathbb{Z}/2)^2$-torsion elliptic curves $Y^2 = (u+\alpha)(u+\beta)(u+\gamma)$ over $\mathbb{Q}$ (or uniform point bound $B$ for the bielliptic genus-2 family $y^2 = (x^2+\alpha)(x^2+\beta)(x^2+\gamma)$).
+  - `def H2 : Prop`: Uniform Mordell–Lang bound (Dimitrov–Gao–Habegger 2021 + bielliptic $(2,2)$-isogeny) linking $\#C_{\alpha,\beta,\gamma}(\mathbb{Q})$ to $c^{1 + r(E_1) + r(E_2)}$.
+  - `theorem main : H1 → H2 → type_of% @Green60.green_60`: Formally derives $E_4(A) \le (B+6)|A|^4 \implies E(A) \le (B+6)^{1/3}|A|^{8/3} \implies |A+A| \ge |A|^4/E(A) \gg |A|^{4/3}$ plus the small-$|A|$ bootstrap to prove `Green60.green_60`.
 
 ---
 
-### Track 3: Solymosi's Hilbert Cube Route (4D Hilbert Cubes of Squares)
+### Vector B — Algebraic Geometry of $V_4$ & Theoretical Write-Up (`ben-green-open-problem-60/`)
 
-Goal: Search for a reduced **4-dimensional Hilbert cube** of squares $H(b_0; b_1, b_2, b_3, b_4) \subset \mathcal{S}$ (16 distinct squares) — an open problem directly linked to Problem 60 via Solymosi's $c = 1/(2^{d-1}-1)$ theorem.
+#### [NEW] `src/v4_quadrics_probe.py`
+- Exact rational linear-algebra and Gröbner/incidence analyzer on $V_4 \subset \mathbb{P}^{15}$:
+  - Constructs the exact 11-dimensional quadric ideal $\mathrm{RM}(1,4)^\perp$ and all **100 rank-4 quadrics** ($x_{I_1}^2 + x_{I_2}^2 = x_{I_3}^2 + x_{I_4}^2$).
+  - Tests intersections of rank-4 quadrics and 1-parameter families (rational/elliptic curves) inside $V_4^\circ$ and inside the 6 general-type slices $a_i \pm a_j = 0$, checking whether any non-degenerate low-degree curve maps into $V_4^\circ$.
+  - Includes exact self-verification of $\kappa(\widetilde{V}_d) = d$ for $d = 4, 5, 6, 7, 8$ (checking every flat discrepancy on $\mathcal{B}_d$).
 
-#### [NEW] `src/hilbert_cube_search.cpp`
-- Standalone C++20 + OpenMP binary (`g++ -O3 -std=c++20 -march=native -fopenmp`).
-- Mathematical reduction:
-  - A 4D Hilbert cube $H(b_0; b_1, b_2, b_3, b_4)$ is the union of two **3D Hilbert cubes** $H(b_0; b_1, b_2, b_3)$ and $H(b_0 + b_4; b_1, b_2, b_3)$ with identical step triple $(b_1, b_2, b_3)$ (ordered $0 < b_1 < b_2 < b_3$).
-  - Step 1: Enumerate all 2D cubes (4-tuples $a^2, a^2+b_1, a^2+b_2, a^2+b_1+b_2$) via divisor enumeration of $b_1 = (u-v)(u+v)$ or fast square-difference hashing up to max root $R$.
-  - Step 2: Match pairs of 2D cubes sharing $(b_1, b_2)$ to form 3D Hilbert cubes $H(b_0; b_1, b_2, b_3)$ (keeping memory bounded under 2 GiB via sharding by $(b_1, b_2) \bmod S$).
-  - Step 3: Detect any collision on $(b_1, b_2, b_3)$ among distinct $b_0$ — immediately outputting any reduced 4D Hilbert cube of squares, or certifying a new exhaustive/structured search bound if none exist in the scanned box.
-
----
-
-### Track 4: Documentation, AMS LaTeX Manuscript, & Build Automation
-
-#### [MODIFY] `README.md`
-- Update mathematical context with the verified literature chronology (Bourgain/Chang 2001–2004, Schoen 2011, Sanders 2012/2013 $\exp(\Omega((\log |A|)^{1/6 - o(1)}))$, Cilleruelo–Granville 2007, Shkredov–Solymosi 2021 conditional $|A|^{4/3}$), the exact small-$k$ frontier ($g(2..6)=3,5,8,12,15$; $g(k) \ge 3k-2$ for $k \ge 7$), and quick-start `make` commands.
-
-#### [NEW] `Makefile`
-- Targets: `all`, `search`, `sat-verify`, `benchmark`, `hilbert`, `test`, `paper`, `clean`.
-
-#### [NEW] `paper/green60_squares_sumsets.tex`
-- Strictly follows [../latex_guideline.md](../latex_guideline.md) (`\documentclass[11pt,reqno]{amsart}`, `\numberwithin{equation}{section}`, $\le 150$-word abstract, zero AI meta-commentary, explicit proofs with `\begin{proof}...\end{proof}`).
-- Contains:
-  1. Complete self-contained proofs of $g(5) = 12$, $g(6) = 15$, and Theorem $g(k) \ge 3k - 2$ for all $k \ge 7$.
-  2. Best small-$k$ records and bounded SAT verification results from Track 1.
-  3. Large-$k$ construction scaling results from Track 2 and 4D Hilbert cube search bounds from Track 3.
-- Compiled cleanly with `pdflatex` with zero undefined references or warnings.
-
-#### [NEW] `tests/test_verifiers.py`
-- Independent pure-Python verification suite checking every reported witness set, every SAT model, every 3D/4D Hilbert cube candidate (verifying exact `isqrt(x)**2 == x` and all $2^d$ vertices distinct), and the block-partition inequality for $g(k) \ge 3k - 2$.
+#### [NEW] `paper/hilbert_cubes_obstructions.tex`
+- Clean AMS LaTeX technical note (strictly adhering to [../latex_guideline.md](../latex_guideline.md)) recording our rigorous mathematical results:
+  1. Proof that $\kappa(\widetilde{V}_d) = d$ for all $d \ge 4$ and $q(\widetilde{V}_d) = 0$ for all $d \ge 2$.
+  2. Proof of the factor-of-2 Dietmann–Elsholtz improvement $d \le (1/\log(4/3) + o(1))\log\log N \approx 3.48\log\log N$ via Elsholtz–Wurzinger (2024).
+  3. Exact conditional theorem: Uniform $(\mathbb{Z}/2)^2$-torsion elliptic curve ranks over $\mathbb{Q} \implies d = O(1)$, Shkredov–Solymosi $|A+A| \gg |A|^{4/3}\exp(\Omega(\log^\alpha |A|))$, and Ben Green's Open Problem 60.
+  4. Results of the $V_4$ rank-4 quadric curve probe and Vector C 4D cube search.
 
 ---
 
-## Verification Plan
+### Vector C — Targeted BEU-Surface Elliptic $2\mathcal{G}$ Search for Reduced 4D Hilbert Cubes (`ben-green-open-problem-60/`)
+
+#### [NEW] `src/beu_4d_elliptic_search.cpp`
+- Standalone C++20 + OpenMP binary (`-Wall -Wextra -Werror -O3 -std=c++20 -fopenmp`, capped to 3 threads and $<1$ GiB RAM).
+- Implements Bremner–Elsholtz–Ulas's rational 3D Hilbert-cube surface `a1a2a3a4solution` for **distinct** $0 < a_1 < a_2 < a_3$.
+- For each generated 3D cube $H(a_0; a_1, a_2, a_3)$:
+  - Constructs the elliptic curve $E: Y^2 = (a_0 + X)(a_0 + a_1 + X)(a_0 + a_2 + X)$ with full 2-torsion.
+  - Enumerates positive rational/integer shifts $X = a_4 \in 2\mathcal{G}$ ($X > 0$, strictly avoiding BEU's negative-$X$ degeneracy!) via 2-descent / small-height point search + doubling on $E(\mathbb{Q})$.
+  - Tests the remaining 5 square conditions ($a_0 + a_3 + X$, $a_0 + a_1 + a_2 + X$, $a_0 + a_1 + a_3 + X$, $a_0 + a_2 + a_3 + X$, $a_0 + a_1 + a_2 + a_3 + X$) using 128-bit / exact arithmetic.
+- Also runs a targeted probe for BEU's 4 missing $a_0 = n^2$ 3D-cube bases ($n \in \{42, 44, 56, 80\}$).
+- Logs exact search coverage, near-miss 14/16 and 15/16 strictly positive cubes, and any reduced 4D Hilbert cube found to `results/beu_4d_search.json`.
+
+---
+
+## 5. Verification Plan
 
 ### Automated Tests
-1. **Build all C++20 targets cleanly with warnings enabled:**
+1. **Lean 4.33.1 linter & kernel checker (Vector A):**
    ```bash
-   wsl -d Debian -- sh -c "cd ~/math-conjecture/ben-green-open-problem-60 && make all"
+   wsl -d Debian -- sh -c "cd ~/open-math-agents && python3 tools/lint.py reductions/Green60.green_60.R1.lean && tools/check.sh reductions/Green60.green_60.R1.lean"
    ```
-   (Compiled with `-Wall -Wextra -Werror -O3 -std=c++20 -fopenmp`.)
-2. **Run independent Python verification suite:**
+   Verify exit code 0, zero `sorry`/`axiom`/`native_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$. Repeat for `proofs/Green60.green_60.R1.H1.lean` and `reductions/Green60.green_60.R2.lean`.
+2. **Exact geometry & discrepancy tests (Vector B):**
    ```bash
-   wsl -d Debian -- sh -c "cd ~/math-conjecture/ben-green-open-problem-60 && python3 -m unittest discover -s tests -v"
+   wsl -d Debian -- sh -c "cd ~/math-conjecture/ben-green-open-problem-60 && python3 src/v4_quadrics_probe.py --verify"
    ```
-   Verifies:
-   - Exact $|A+A|$ and squareness for every witness $k = 3 \dots 20$.
-   - SAT encoder sanity checks: `SAT` at $k=5, B=12$ and `UNSAT` at $k=5, B=11$ (and $k=6, B=14$ vs $15$) on bounded domains via `/usr/local/bin/cadical`.
-   - Hilbert cube verifier checks all discovered 3D cubes (and any 4D cube) satisfy exact squareness and distinctness of all $2^d$ vertices.
-3. **Compile AMS LaTeX paper:**
+   Verify exact flat counts of $\mathcal{A}_4$ ($120, 160, 100, 80, 40, 20$), 0 rank-3 quadrics, 100 rank-4 quadrics, and $\kappa(\widetilde{V}_d) = d$ discrepancy positivity on $\mathcal{B}_d$ for $d = 5, 6, 7, 8$.
+3. **C++20 build & independent cube verification (Vector C):**
    ```bash
-   wsl -d Debian -- sh -c "cd ~/math-conjecture/ben-green-open-problem-60/paper && pdflatex -interaction=nonstopmode green60_squares_sumsets.tex && pdflatex -interaction=nonstopmode green60_squares_sumsets.tex"
+   wsl -d Debian -- sh -c "cd ~/math-conjecture/ben-green-open-problem-60 && g++ -Wall -Wextra -Werror -O3 -std=c++20 -fopenmp src/beu_4d_elliptic_search.cpp -o bin/beu_4d_elliptic_search && ./bin/beu_4d_elliptic_search --self-test"
    ```
-   Verify exit code 0, PDF produced, and no undefined citations/references.
-4. **Git hygiene check:**
-   Verify `git status` and commit each logical milestone cleanly on branch `main`.
-
-### Manual Verification
-- Inspect `results/constructions_scaling.csv` and the compiled `paper/green60_squares_sumsets.pdf` to check mathematical clarity, table formatting, and whether any new $g(7)$ or $g(8)$ improvements or 4D Hilbert cube candidates merit deeper follow-up runs.
+   Plus verify any 3D/4D outputs with `tests/test_verifiers.py` (`isqrt` exact squareness + $2^d$ distinct positive vertices).
+4. **AMS LaTeX build (Vector B):**
+   Clean 3-pass `pdflatex` on `paper/hilbert_cubes_obstructions.tex` with 0 warnings / 0 undefined references / 0 overfull hboxes.

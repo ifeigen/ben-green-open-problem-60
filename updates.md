@@ -116,3 +116,11 @@ Parallel development is organized across five tracks, with independent verificat
 ### Track 4 Finalization on `main`
 - Finalized `README.md` with the exact $g(2 \dots 7)$ frontier, full $k = 3 \dots 20$ table, SAT bounds, Track 2 scaling summary, and Track 3 4D Hilbert cube search bounds.
 - Finalized `paper/green60_squares_sumsets.tex`: upgraded Theorem 1.1 to include the complete algebraic proof of $g(7) = 19$ (Proposition 3.4), populated all verified Track 1–3 computational tables (small-$k$ frontier $k = 3 \dots 20$, CaDiCaL SAT bounds, large-$k$ construction scaling up to $k = 10{,}000$, and 4-phase Hilbert cube census/bounds), and compiled `paper/green60_squares_sumsets.pdf` cleanly with two passes of `pdflatex` and zero warnings.
+
+## 2026-11-29 16:54 (+07) — Strategic Pivot: Proof/Disproof Plan (`plan.md`)
+
+- Completed primary-source Diophantine obstruction diagnosis across Dietmann–Elsholtz (2015, `1510.05260`), Elsholtz–Wurzinger (2024), Bremner–Elsholtz–Ulas (2026, `2604.05459`), Solymosi (2007) / Cilleruelo–Granville (`math/0608109`), and Shkredov–Solymosi (`2005.11559`), plus exact verification of `V_d` geometry ($\kappa(\widetilde{V}_d) = d$ for all $d \ge 4$, $q(\widetilde{V}_d) = 0$ for all $d \ge 2$, 0 rank-3 quadrics and 100 rank-4 quadrics on $V_4$) and `~/open-math-agents/tools/lint.py` reduction schema (2–4 hypotheses in `namespace OMA.R_Green60_green_60_R1`).
+- Replaced `plan.md` with the ruthlessly honest 3-vector Proof/Disproof Plan:
+  - **Vector A:** Lint-valid Lean 4.33.1 reductions (`R1` Solymosi Hilbert cubes + unconditional proof of `R1.H1`; `R2` Shkredov–Solymosi bielliptic genus-2 / $(\mathbb{Z}/2)^2$-torsion rank reduction) in `~/open-math-agents`.
+  - **Vector B:** Algebraic-geometry probe of $V_4$'s 100 rank-4 quadrics for low-degree curves + rigorous AMS LaTeX technical note (`paper/hilbert_cubes_obstructions.tex`).
+  - **Vector C:** Targeted BEU-surface elliptic $2\mathcal{G}$ search (`src/beu_4d_elliptic_search.cpp`) for reduced positive 4D Hilbert cubes of squares.
