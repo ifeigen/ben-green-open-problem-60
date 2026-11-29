@@ -98,6 +98,9 @@ ben-green-open-problem-60/
 │   └── hilbert_cube_search.cpp      # Track 3: OpenMP 3D->4D Hilbert cube of squares search
 ├── tests/
 │   └── test_verifiers.py            # Automated witness, bound, SAT, and Hilbert cube verification (16/16)
+├── lean/
+│   ├── Green60.green_60.R1.lean     # Lean 4.33.1 Solymosi Hilbert-cube reduction (H1, H2, main)
+│   └── Green60.green_60.R1.H1.lean  # Unconditional Lean 4.33.1 proof of H1 (OMA.solution)
 ├── results/
 │   ├── small_k_results.json         # Track 1: Verified records for k=3..20 (incl. exact g(7)=19)
 │   ├── sat_bounds.json              # Track 1: CaDiCaL bounded SAT/UNSAT certificates

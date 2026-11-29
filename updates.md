@@ -155,3 +155,13 @@ Parallel development is organized across five tracks, with independent verificat
 - **Branch / Commit:** `ifeigen:oma/Green60.green_60.R1` (`59c5e4fe12`)
 - **Verified File List:** 1 file only — `reductions/Green60.green_60.R1.lean` (`+333/-0`), passing latest upstream `tools/lint.py` (`ok: true`, `errors: []`).
 - **PR #2 Staging:** Unconditional proof `proofs/Green60.green_60.R1.H1.lean` (632 lines) remains held locally on unpushed branch `green60-r1` (`ceba8873c1`), ready for submission once PR #1 merges into `upstream/main`.
+
+---
+
+## 2026-11-29 23:49 (+07) — Author Update, `lean/` Snapshot, & Private GitHub Repository
+
+- **Manuscript Author Update:** Updated `\author{Immanuel A. Garibaldi}` in `paper/green60_squares_sumsets.tex` and rebuilt `paper/green60_squares_sumsets.pdf` cleanly (`make clean && make paper`, 3-pass `pdflatex`, **0 warnings, 0 undefined references, 0 overfull hboxes, 0 underfull hboxes**).
+- **Lean 4 Snapshot (`lean/`):** Copied both verified Lean 4.33.1 files read-only from `~/open-math-agents` (`green60-r1`, `ceba8873c1`) into `lean/` and verified exact SHA-256 identity (also documented in `README.md`):
+  - `lean/Green60.green_60.R1.lean`: `819648312c889e16d3d0af024507ed94ff12daa89232503835ac401566f6b168`
+  - `lean/Green60.green_60.R1.H1.lean`: `6292be60ddf6207b1d20e8e6ae68c5c1941a7aff7e876504b6a005834dc42434`
+- **Verification & Publication:** Full clean build (`make all`) and test suite (`make test`: **16/16 pass, 0 skips**) verified on `main`, and published `main` to private GitHub repository `ifeigen/ben-green-open-problem-60` (`isPrivate: true`); `~/open-math-agents` left completely untouched.
