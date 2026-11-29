@@ -124,3 +124,14 @@ Parallel development is organized across five tracks, with independent verificat
   - **Vector A:** Lint-valid Lean 4.33.1 reductions (`R1` Solymosi Hilbert cubes + unconditional proof of `R1.H1`; `R2` Shkredov–Solymosi bielliptic genus-2 / $(\mathbb{Z}/2)^2$-torsion rank reduction) in `~/open-math-agents`.
   - **Vector B:** Algebraic-geometry probe of $V_4$'s 100 rank-4 quadrics for low-degree curves + rigorous AMS LaTeX technical note (`paper/hilbert_cubes_obstructions.tex`).
   - **Vector C:** Targeted BEU-surface elliptic $2\mathcal{G}$ search (`src/beu_4d_elliptic_search.cpp`) for reduced positive 4D Hilbert cubes of squares.
+
+## 2026-11-29 19:02 (+07) — Vector A Milestone 1A Verified (Paused for User PR Review)
+
+- **Repository & Branch:** `~/open-math-agents`, local branch `green60-r1`, commit `ceba8873c` (clean working tree; hard-stop respected: **no push, no PR, no `tools/oma.sh submit`**).
+- **Files Delivered & Independently Verified (965 lines total, Lean 4.33.1):**
+  1. `reductions/Green60.green_60.R1.lean` (333 lines, `namespace OMA.R_Green60_green_60_R1`): 2-hypothesis Solymosi Hilbert-cube reduction (`H1`: 387 chars combinatorial cube extraction; `H2`: 377 chars Diophantine finiteness of primitive non-degenerate $d$-cubes of squares for some $d \ge 4$; `main : H1 → H2 → type_of% @Green60.green_60` with prime-square factor reduction + small-$|A|$ bootstrap).
+  2. `proofs/Green60.green_60.R1.H1.lean` (632 lines): complete **unconditional** Lean 4.33.1 proof of `OMA.solution : OMA.R_Green60_green_60_R1.H1` (integer Cauchy–Schwarz, additive energy shift identity, bad-shift exclusion $|{\rm Bad}_j| \le 4^j$, $d$-step iterative extraction, and step sorting).
+- **Verification Results (`verifier`, `#57`):**
+  - `python3 -I tools/lint.py <file> data/catalog.json`: **2/2 `"ok": true, "errors": []`**.
+  - Independent Lean 4.33.1 kernel check (`-DautoImplicit=false -DrelaxedAutoImplicit=false`, compiled `OMAReductions/R_Green60_green_60_R1.olean` module boundary, exact `tools/check.sh` statement guards): **0 errors, 0 warnings, 0 `sorry`**, axioms strictly `['Classical.choice', 'Quot.sound', 'propext']` on both `R1` and `R1.H1`.
+  - *(Env note: upstream `FormalConjecturesUtil` exceeds 3.85 GiB WSL RAM when compiled locally from scratch; CI's 7+ GB runner verifies against the identical prebuilt `60.olean` + flags + guards verified above.)*
