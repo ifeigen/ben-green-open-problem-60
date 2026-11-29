@@ -43,12 +43,12 @@
 \begin{document}
 
 \begin{abstract}
-Ben Green's Open Problem~60 asks whether an absolute constant $c > 0$ exists such that every finite set $A \subset \{n^2 : n \in \N\}$ with $|A| \ge 2$ satisfies $|A + A| \ge |A|^{1+c}$. We determine the finite extremal function $g(k) = \min_{|A|=k} |A + A|$ exactly for all $k \le 7$, proving $g(5) = 12$, $g(6) = 15$, and $g(7) = 19$, and establish the linear lower bound $g(k) \ge 3k - 2$ for every $k \ge 7$ via Freiman's $3k-3$ structure theorem and exact bounds on squares in arithmetic progressions. We also report computational results across three directions: extremal records for $k \le 20$ with bounded Boolean satisfiability certificates, exact scaling measurements up to $k = 10{,}000$ across eight algebraic constructions, and parallel searches certifying the absence of reduced four-dimensional Hilbert cubes of squares up to root $75{,}000$ and smallest step $4 \times 10^7$.
+Ben Green's Open Problem~60 asks whether an absolute constant $c > 0$ exists such that every finite set $A \subset \{n^2 : n \in \N\}$ with $|A| \ge 2$ satisfies $|A + A| \ge |A|^{1+c}$. We determine $g(k) = \min_{|A|=k} |A + A|$ exactly for $k \le 7$, including $g(7) = 19$, and prove $g(k) \ge 3k - 2$ for every $k \ge 7$ via Freiman's $3k-3$ theorem. We also prove a quantitative Hilbert-cube extraction lemma reducing Problem~60 to the finiteness of primitive reduced Hilbert cubes of squares in some dimension $d \ge 4$, verified in Lean~4. Computationally, we report extremal records for $k \le 20$ with satisfiability certificates, exact scaling up to $k = 10{,}000$, searches excluding reduced four-dimensional Hilbert cubes of squares up to root $75{,}000$, and a synthesis of Diophantine proof obstructions.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
 Let $\N = \{0, 1, 2, \dots\}$ denote the set of non-negative integers and let $\Sq \coloneqq \{n^2 : n \in \N\}$ denote the set of integer squares. For a finite subset $A \subset \Z$, the twofold sumset and additive energy of $A$ are defined by
 \begin{align*}
@@ -89,7 +89,9 @@ and for every integer $k \ge 7$,
 \end{equation}
 \end{theorem}
 
-The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the definitions and structural theorems from additive combinatorics and Diophantine geometry used in the proofs. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main-finite} in full. Section~\ref{sec:computational} presents our computational results across three tracks: small-cardinality extremal search and bounded Boolean satisfiability certificates, large-cardinality scaling across eight algebraic constructions, and parallel searches for four-dimensional Hilbert cubes of squares.
+Our second result concerns the Hilbert-cube route of Solymosi~\cite[Section~3]{cilleruelo-granville2007}. Proposition~\ref{prop:cube-extraction} gives an explicit quantitative form of the cube-extraction step, and Theorem~\ref{thm:cube-reduction} shows that Problem~\ref{prob:green60} has a positive answer provided that, for some fixed $d \ge 4$, only finitely many primitive reduced $d$-dimensional Hilbert cubes consist entirely of squares. Both statements have been verified in the Lean~4 proof assistant.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the definitions and structural theorems from additive combinatorics and Diophantine geometry used in the proofs. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main-finite} in full. Section~\ref{sec:cube} proves Proposition~\ref{prop:cube-extraction} and Theorem~\ref{thm:cube-reduction}. Section~\ref{sec:computational} presents our computational results (small-cardinality extremal search with bounded Boolean satisfiability certificates, large-cardinality scaling across eight algebraic constructions, and parallel searches for four-dimensional Hilbert cubes of squares) together with the Lean~4 formalization. Section~\ref{sec:obstructions} places these results in the context of the known obstructions to an unconditional resolution of Problem~\ref{prob:green60}.
 
 \section{Preliminaries and Auxiliary Results}\label{sec:prelim}
 
@@ -256,7 +258,104 @@ so $|I + I| = 5 \cdot 3 + 3 + 1 = 19$. Therefore $|A_7 + A_7| \le 19$, and combi
 Propositions~\ref{prop:small-234}, \ref{prop:exact-56}, and~\ref{prop:exact-7} establish~\eqref{eq:exact-values}, and Proposition~\ref{prop:linear-lower} establishes~\eqref{eq:linear-lower}.
 \end{proof}
 
-\section{Computational Investigations}\label{sec:computational}
+\section{A Quantitative Hilbert-Cube Reduction}\label{sec:cube}
+
+Throughout this section, $d \ge 0$ denotes an integer, $[d] \coloneqq \{1, \dots, d\}$, and for a vector $b = (b_1, \dots, b_d) \in \Z^d$ and a subset $S \subseteq [d]$ we write $\sigma_S(b) \coloneqq \sum_{i \in S} b_i$. For a finite set $X \subset \Z$ and an integer $t$, we write $X_t \coloneqq X \cap (X - t) = \{x \in X : x + t \in X\}$.
+
+\begin{definition}[Admissible Step Vectors and Primitive Cubes]\label{def:admissible}
+A vector $b \in \Z^d$ is an \emph{admissible step vector} if $0 < b_1 < b_2 < \dots < b_d$ and the map $S \mapsto \sigma_S(b)$ is injective on subsets of $[d]$. For $b_0 \in \N$ and an admissible step vector $b$, the Hilbert cube $H(b_0; b_1, \dots, b_d)$ of Definition~\ref{def:biap-hilbert} is then reduced. The pair $(b_0, b)$ is \emph{primitive} if no prime divides all of $b_0, b_1, \dots, b_d$, and it is a \emph{cube of squares} if $b_0 + \sigma_S(b) \in \Sq$ for every $S \subseteq [d]$.
+\end{definition}
+
+\begin{lemma}\label{lem:energy-identities}
+Let $X \subset \Z$ be a finite non-empty set. Then $X_0 = X$, $|X_{-t}| = |X_t|$ for every $t \in \Z$, and
+\[
+    \sum_{t \in \Z} |X_t| = |X|^2, \qquad \sum_{t \in \Z} |X_t|^2 = E(X) \ge \frac{|X|^4}{|X + X|}.
+\]
+\end{lemma}
+
+\begin{proof}
+We argue by double counting. The map $x \mapsto x + t$ is a bijection from $X_t$ onto $X_{-t}$, and $X_0 = X$. Each ordered pair $(x, y) \in X^2$ is counted in $X_t$ exactly for $t = y - x$, which gives the first identity. The quadruple $(a_1, a_2, a_3, a_4) \in X^4$ satisfies $a_1 + a_2 = a_3 + a_4$ if and only if $a_3 - a_1 = a_2 - a_4$, and for each $t$ the number of pairs $(a_1, a_3)$ with $a_3 - a_1 = t$ equals $|X_t|$; summing the squares over $t$ gives $E(X)$. Finally, writing $r(s) \coloneqq |\{(x, y) \in X^2 : x + y = s\}|$, the Cauchy--Schwarz inequality gives $|X|^4 = \big(\sum_{s \in X + X} r(s)\big)^2 \le |X + X| \sum_s r(s)^2 = |X + X|\, E(X)$.
+\end{proof}
+
+\begin{lemma}[Good Shifts]\label{lem:good-shift}
+Let $A \subset \Z$ be finite with $K \coloneqq |A + A|$, let $X \subseteq A$ be non-empty, and let $B \subset \Z_{>0}$ be finite. There exists an integer $t > 0$ with $t \notin B$ and
+\[
+    |X_t| \ge \frac{|X|^2}{K} - 1 - 2|B|.
+\]
+\end{lemma}
+
+\begin{proof}
+We use an averaging argument based on Lemma~\ref{lem:energy-identities}. If the right-hand side is non-positive, any integer $t > 0$ outside the finite set $B$ satisfies the claim. Assume therefore that $|X|^2/K - 1 - 2|B| > 0$, and set
+\[
+    T \coloneqq \sum_{t > 0,\, t \notin B} |X_t|^2, \qquad W \coloneqq \sum_{t > 0,\, t \notin B} |X_t|.
+\]
+By Lemma~\ref{lem:energy-identities} and the symmetry $|X_{-t}| = |X_t|$, we have $E(X) = |X|^2 + 2\sum_{t > 0} |X_t|^2$ and $2\sum_{t > 0} |X_t| = |X|^2 - |X| \le |X|^2$. Since $X + X \subseteq A + A$, Lemma~\ref{lem:energy-identities} also gives $E(X) \ge |X|^4/K$. Using $|X_t| \le |X|$ for $t \in B$, we obtain
+\[
+    T \ge \frac{E(X) - |X|^2}{2} - |B|\,|X|^2 \ge \frac{|X|^2}{2}\Big(\frac{|X|^2}{K} - 1 - 2|B|\Big) > 0 \quad \text{and} \quad 0 < W \le \frac{|X|^2}{2}.
+\]
+Only finitely many $t$ have $X_t \neq \emptyset$, so some $t > 0$ with $t \notin B$ satisfies $|X_t| = \max_{s > 0,\, s \notin B} |X_s| \ge T/W \ge |X|^2/K - 1 - 2|B|$.
+\end{proof}
+
+\begin{proposition}[Cube Extraction]\label{prop:cube-extraction}
+Let $d, M \in \N$, let $A \subset \N$ be a finite set with $|A| \ge 1$, and set $K \coloneqq |A + A|$. If
+\begin{equation}
+    (M + 2 \cdot 4^d + 1)\,(2K)^{2^d - 1} \le |A|^{2^d}, \label{eq:extraction-threshold}
+\end{equation}
+then there exist an admissible step vector $b \in \Z^d$ and a set $X \subseteq \N$ with $|X| \ge M$ such that $x + \sigma_S(b) \in A$ for every $x \in X$ and every $S \subseteq [d]$.
+\end{proposition}
+
+\begin{proof}
+We construct $b_1, \dots, b_d$ by induction, applying Lemma~\ref{lem:good-shift} at each step. Write $n \coloneqq |A|$ and define
+\[
+    T_j \coloneqq 2K \Big(\frac{n}{2K}\Big)^{2^j} \qquad (0 \le j \le d),
+\]
+so that $T_0 = n$, $T_{j+1} = T_j^2/(2K)$, and~\eqref{eq:extraction-threshold} is equivalent to $T_d \ge M + 2 \cdot 4^d + 1$. Since $A + A$ contains the translate $\min A + A$, we have $n \le K$, so $n/(2K) \le 1/2$ and the sequence $(T_j)$ is non-increasing; in particular $T_j \ge T_d > 0$ for every $j \le d$.
+
+We prove by induction on $j \in \{0, \dots, d\}$ that there exist integers $b_1, \dots, b_j > 0$ with pairwise distinct subset sums $\sigma_S(b_1, \dots, b_j)$, $S \subseteq [j]$, such that the set
+\[
+    X^{(j)} \coloneqq \{x \in \N : x + \sigma_S(b_1, \dots, b_j) \in A \text{ for all } S \subseteq [j]\}
+\]
+satisfies $|X^{(j)}| \ge T_j$. For $j = 0$, $X^{(0)} = A$ and $|A| = T_0$. Suppose the claim holds for some $j < d$. Let $B_j$ be the set of positive integers of the form $\sigma_S - \sigma_{S'}$ with $S, S' \subseteq [j]$; then $|B_j| \le 4^j$. Since $X^{(j)} \subseteq A$ is non-empty, Lemma~\ref{lem:good-shift} provides $b_{j+1} > 0$ with $b_{j+1} \notin B_j$ and
+\[
+    \big|X^{(j)}_{b_{j+1}}\big| \ge \frac{|X^{(j)}|^2}{K} - 1 - 2 \cdot 4^j \ge \frac{T_j^2}{K} - 1 - 2 \cdot 4^j = 2T_{j+1} - 1 - 2 \cdot 4^j \ge T_{j+1},
+\]
+where the last inequality uses $T_{j+1} \ge T_d \ge M + 2 \cdot 4^d + 1 > 1 + 2 \cdot 4^j$. By construction, $X^{(j)}_{b_{j+1}} = X^{(j+1)}$. If two subsets of $[j+1]$ had equal sums, then either they agree on the index $j + 1$, contradicting the induction hypothesis, or $b_{j+1} = \sigma_S - \sigma_{S'}$ for some $S, S' \subseteq [j]$, contradicting $b_{j+1} \notin B_j$. This completes the induction.
+
+For $j = d$, the integers $b_1, \dots, b_d$ are positive and have pairwise distinct subset sums; in particular they are pairwise distinct, because $b_i = \sigma_{\{i\}}$. Reordering them increasingly preserves all subset sums and yields an admissible step vector $b$. The set $X \coloneqq X^{(d)}$ satisfies $|X| \ge T_d \ge M$ and has the required property.
+\end{proof}
+
+\begin{conjecture}[Finiteness of Primitive Hilbert Cubes of Squares]\label{conj:finiteness}
+There exists an integer $d \ge 4$ such that only finitely many primitive pairs $(b_0, b) \in \N \times \Z^d$, with $b$ an admissible step vector, are cubes of squares.
+\end{conjecture}
+
+\begin{remark}
+The restriction $d \ge 4$ is necessary: reduced $3$-dimensional Hilbert cubes of squares are abundant by~\cite{bremner-elsholtz-ulas2026}, and Table~\ref{tab:hilbert} lists $1{,}208$ primitive examples with all roots at most $12{,}000$. The Bombieri--Lang conjecture, applied to the variety of $d$-dimensional Hilbert cubes of squares (of general type for $d \ge 4$ by the assertions recorded in Remark~\ref{rem:geometry}), predicts that its rational points are not Zariski dense for $d \ge 4$; Conjecture~\ref{conj:finiteness} additionally requires control of the exceptional Zariski-closed locus and remains open.
+\end{remark}
+
+\begin{theorem}\label{thm:cube-reduction}
+Assume that Conjecture~\ref{conj:finiteness} holds for some $d \ge 4$, and let $R$ denote the number of primitive cubes of squares in dimension $d$. Set $C \coloneqq R + 2 + 2 \cdot 4^d$ and $N_0 \coloneqq 4^{2^d - 1} C^2$. Then every finite set $A \subset \Sq$ with $|A| \ge 2$ satisfies $|A + A| \ge |A|^{1 + c}$, where
+\[
+    c \coloneqq \min\Big\{\frac{1}{2(2^d - 1)},\; \frac{\log(1 + 1/N_0)}{\log N_0}\Big\} > 0.
+\]
+\end{theorem}
+
+\begin{proof}
+We combine Proposition~\ref{prop:cube-extraction} with a descent to primitive cubes, and treat small sets separately.
+
+\emph{Descent.} Let $(x, b)$ be a cube of squares with $b$ admissible. If a prime $q$ divides $x$ and every $b_i$, then $q$ divides every vertex $x + \sigma_S(b) = y_S^2$, hence $q \mid y_S$ and $q^2 \mid y_S^2$. Taking $S = \emptyset$ and $S = \{i\}$ shows $q^2 \mid x$ and $q^2 \mid b_i$, and $(x/q^2, b/q^2)$ is again a cube of squares with admissible step vector, whose vertices are the squares $(y_S/q)^2$. Since $b_1$ decreases strictly at each such step, iterating terminates at a primitive cube of squares $\pi(x, b) = (x', b')$ satisfying $(x, b) = m\,(x', b')$ with $m = b_1/b'_1$. If $\pi(x, b) = \pi(\tilde{x}, b)$ for the same step vector $b$, then both scaling factors equal $b_1/b'_1$, so $x = \tilde{x}$. Hence, for fixed $b$, the map $x \mapsto \pi(x, b)$ is injective.
+
+\emph{Large sets.} Let $A \subset \Sq$ be finite with $n \coloneqq |A| \ge N_0$ and $K \coloneqq |A + A|$. If~\eqref{eq:extraction-threshold} held with $M = R + 1$, Proposition~\ref{prop:cube-extraction} would produce an admissible $b$ and at least $R + 1$ integers $x$ for which $(x, b)$ is a cube of squares, since $A \subset \Sq$; by the descent, these give $R + 1$ distinct primitive cubes of squares, a contradiction. Therefore $C (2K)^{2^d - 1} > n^{2^d}$. With $\delta \coloneqq 1/(2^d - 1)$, this rearranges to
+\[
+    K > \frac{n^{1 + \delta}}{2 C^{\delta}} \ge n^{1 + \delta/2},
+\]
+where the second inequality is equivalent to $n^{\delta/2} \ge 2C^{\delta}$, that is, to $n \ge 4^{1/\delta} C^2 = N_0$.
+
+\emph{Small sets.} If $2 \le n < N_0$, the chain of sums in the proof of Proposition~\ref{prop:small-234} gives $K \ge 2n - 1 \ge n + 1$. With $c_2 \coloneqq \log(1 + 1/N_0)/\log N_0$, we have $n^{c_2} \le N_0^{c_2} = 1 + 1/N_0 < 1 + 1/n$, whence $K \ge n(1 + 1/n) > n^{1 + c_2}$.
+
+Combining both ranges and using $n \ge 2$, we obtain $|A + A| \ge |A|^{1 + c}$ for every finite $A \subset \Sq$ with $|A| \ge 2$.
+\end{proof}
+
+\section{Computational and Formal Verification}\label{sec:computational}
 
 \subsection{Small-Cardinality Extremal Search and Bounded SAT Verification}\label{sec:track1}
 
@@ -268,7 +367,7 @@ Table~\ref{tab:small-k} lists our verified extremal records for $k = 3, \dots, 2
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{Verified small-cardinality bounds and records for $g(k) = \min_{|A|=k} |A + A|$ over $A \subset \Sq$ ($3 \le k \le 20$).}
+\caption{Verified bounds and records for $g(k) = \min_{|A|=k} |A + A|$ over $A \subset \Sq$ ($3 \le k \le 20$).}
 \label{tab:small-k}
 \begin{tabular}{@{}rrrrrrl@{}}
 \toprule
@@ -388,7 +487,108 @@ In Phase~1, all $3{,}542$ reduced $3$-dimensional Hilbert cubes up to root $12{,
 \]
 Phase~2 certifies that every reduced $4$-dimensional Hilbert cube in $\Sq$ must have maximum vertex strictly exceeding $75{,}000^2 = 5{,}625{,}000{,}000$, and Phase~3 certifies that its smallest step must satisfy $b_1 > 40{,}000{,}000$.
 
-\begin{thebibliography}{15}
+\subsection{Formal Verification in Lean~4}\label{sec:lean}
+
+Proposition~\ref{prop:cube-extraction} and the implication underlying Theorem~\ref{thm:cube-reduction} have been formalized in the Lean~4 interactive theorem prover~\cite{lean4}, version~4.33.1, using the Mathlib library~\cite{mathlib} at revision \texttt{v4.33.1}. The target is the declaration \texttt{Green60.green\_60} of the Formal Conjectures repository~\cite{formal-conjectures} (commit \texttt{9097e2f}), which states that
+\[
+    \exists\, c > 0\ \ \forall A \subset \N \text{ finite},\quad \big(\forall a \in A,\ a \in \Sq\big) \wedge |A| \ge 2 \implies |A + A| \ge |A|^{1 + c},
+\]
+with $0 = 0^2$ admitted as a square, in agreement with the convention of this paper. The formalization follows the reduction format of the Open Math Agents repository and consists of the two files listed in Table~\ref{tab:lean}.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Lean~4 files formalizing Section~\ref{sec:cube}.}
+\label{tab:lean}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Lines & Principal declarations \\
+\midrule
+\texttt{reductions/Green60.green\_60.R1.lean} & 333 & \texttt{H1}, \texttt{H2}, \texttt{main} \\
+\texttt{proofs/Green60.green\_60.R1.H1.lean} & 632 & \texttt{OMA.solution} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first file defines the module \texttt{OMAReductions.R\_Green60\_green\_60\_R1} with namespace \texttt{OMA.R\_Green60\_green\_60\_R1}. Its proposition \texttt{H1} is the statement of Proposition~\ref{prop:cube-extraction}, quantified over all $d$, $M$, and finite $A \subset \N$ with $|A| \ge 1$; its proposition \texttt{H2} is Conjecture~\ref{conj:finiteness}, expressed as the finiteness of the set of primitive pairs $(b_0, b)$ with $b \colon \{0, \dots, d-1\} \to \N$ positive, strictly increasing, and with injective subset sums. The theorem
+\[
+    \texttt{main} : \texttt{H1} \to \texttt{H2} \to \texttt{type\_of\% @Green60.green\_60}
+\]
+formalizes the descent, large-set, and small-set arguments in the proof of Theorem~\ref{thm:cube-reduction}. The second file proves \texttt{OMA.solution : OMA.R\_Green60\_green\_60\_R1.H1} without hypotheses, following the proofs of Lemma~\ref{lem:energy-identities}, Lemma~\ref{lem:good-shift}, and Proposition~\ref{prop:cube-extraction}: an integer Cauchy--Schwarz inequality, the decomposition $E(X) = |X|^2 + 2\sum_{t > 0} |X_t|^2$, the exclusion of at most $4^j$ bad shifts at step $j$, the iterative extraction, and the final sorting of the steps.
+
+Both files pass the syntactic checker (\texttt{tools/lint.py}) with zero errors. Kernel verification used Lean~4.33.1 with the options \nolinkurl{-DautoImplicit=false} and \nolinkurl{-DrelaxedAutoImplicit=false}: the reduction file was compiled to the object file \nolinkurl{OMAReductions/R_Green60_green_60_R1.olean}, and the proof file was compiled against that module boundary. Statement-matching guards checking the exact signatures
+\begin{align*}
+    \texttt{main} &: \texttt{H1} \to \texttt{H2} \to \texttt{type\_of\% @Green60.green\_60}, \\
+    \texttt{OMA.solution} &: \texttt{OMA.R\_Green60\_green\_60\_R1.H1}
+\end{align*}
+elaborate with zero errors, zero warnings, and zero occurrences of \texttt{sorry}. The axioms on which \texttt{main} and \texttt{OMA.solution} depend lie in the standard set $\{\texttt{propext},\allowbreak\, \texttt{Classical.choice},\allowbreak\, \texttt{Quot.sound}\}$. The kernel check used a verbatim copy of the declaration \texttt{Green60.green\_60} with the required Mathlib modules imported directly, in place of a full build of the Formal Conjectures library.
+
+\section{Proof Obstructions and Literature Context}\label{sec:obstructions}
+
+This section collects the principal obstructions to resolving Problem~\ref{prob:green60} unconditionally. Statements accompanied by proofs are established here; the remaining assertions are recorded as remarks with references, or explicitly without proof.
+
+\subsection{The Freiman Slicing Barrier}
+
+Every known unconditional bound in the chronology of Section~\ref{sec:intro} combines a Freiman-type structure theorem with an upper bound for $Q(N)$, by slicing a generalized arithmetic progression along its longest direction.
+
+\begin{remark}\label{rem:slicing}
+Suppose that $|A + A| \le K|A|$, that a subset of $A$ of size $|A|/K^{O(1)}$ lies in a proper generalized arithmetic progression $P$ of dimension $r = O(\log K)$ with $|P| \le K^{O(1)}|A|$ (the polynomial Freiman--Ruzsa conjecture over $\Z$), and that $Q(L) = O(L^{1/2})$ (Rudin's conjecture). The longest side of $P$ has length $L_1 \ge |P|^{1/r}$, and slicing $P$ into parallel progressions of length $L_1$ gives $|A|/K^{O(1)} \ll |P|\, L_1^{-1/2} \le |P|^{1 - 1/(2r)}$. This yields $\frac{1}{2r}\log|A| \le O(\log K)$, that is, $K \ge \exp(c\sqrt{\log|A|})$ for an absolute constant $c > 0$. When $K = |A|^{c'}$, the dimension $r = O(c' \log|A|)$ permits side lengths $|P|^{1/r} = O_{c'}(1)$, so no long one-dimensional progression is available. Consequently, the slicing method yields at most $|A + A| \ge |A|\exp(c\sqrt{\log|A|})$ even under both conjectures, and a power saving requires a multidimensional bound of the form $|P \cap \Sq| \le C^r |P|^{1 - c_0}$ or a method that avoids Freiman's theorem. Furthermore, since $A \subseteq P$ implies $|A + A| \le 2|P| - 1$ for an arithmetic progression $P$, any positive answer to Problem~\ref{prob:green60} implies $Q(N) \ll N^{1/(1+c)}$.
+\end{remark}
+
+\subsection{Dimension Bounds for Hilbert Cubes in the Squares}
+
+Let $d_{\Sq}(N)$ denote the largest $d$ such that $\Sq \cap [1, N]$ contains a reduced $d$-dimensional Hilbert cube. Theorem~\ref{thm:cube-reduction} requires a bound $d_{\Sq}(N) = O(1)$ for primitive cubes in the strong form of Conjecture~\ref{conj:finiteness}, whereas the best unconditional bound is $d_{\Sq}(N) = O(\log\log N)$, due to Dietmann and Elsholtz~\cite{dietmann-elsholtz2015}. Their argument splits a cube $H = C + D$ with $C, D$ sub-cubes, uses the growth $|H_i| \ge (4/3)^i$ of iterated sub-cubes forced by Lemma~\ref{lem:no-4ap}, and bounds $\min(|C|, |D|) = O(\log N)$ by the larger sieve of Gyarmati~\cite{gyarmati2001}.
+
+\begin{remark}\label{rem:sieve}
+Elsholtz and Wurzinger~\cite{elsholtz-wurzinger2024} proved that if $A + B \subseteq \Sq \cap [1, N]$ and $|A| \ge C \log\log N$, then $|B| = O(\log N (\log\log N)^2)$. Inserting this asymmetric bound into the argument of~\cite{dietmann-elsholtz2015}, with a first factor of dimension $O(\log\log\log N)$, yields $d_{\Sq}(N) \le (1/\log(4/3) + o(1)) \log\log N \approx 3.48 \log\log N$; we omit the details. The sieve arguments above retain a dependence on $N$: Gallagher's larger sieve requires a sieving range $Q \gtrsim \log N \log\log N$ even under optimal bounds for cliques in Paley graphs. Determinant-method bounds that are polynomial in the degree, due to Castryck, Cluckers, Dittmann, and Nguyen~\cite{castryck2020}, applied to the curves $Y_i^2 = X + c_i$ $(1 \le i \le k)$ of degree $2^k$, optimize at $2^k \asymp \log N$ and again give $d_{\Sq}(N) = O(\log\log N)$.
+\end{remark}
+
+\subsection{Local and Geometric Structure of Hilbert Cubes of Squares}
+
+For $d \ge 1$, let $V_d \subset \mathbb{P}^{2^d - 1}$ denote the projective variety of points $[y_S]_{S \subseteq [d]}$ for which there exists $[b_0 : b_1 : \dots : b_d] \in \mathbb{P}^d$ with $y_S^2 = b_0 + \sigma_S(b)$ for every $S \subseteq [d]$. Reduced $d$-dimensional Hilbert cubes of squares correspond to rational points of $V_d$ outside the images of the hyperplanes $b_i = 0$ and of the loci where two subset sums coincide.
+
+\begin{lemma}\label{lem:local}
+Let $d \ge 1$, let $\Sigma$ be a finite set of primes, and set $P \coloneqq \prod_{p \in \Sigma} p$. The Hilbert cube $H(1; 8P, 16P, \dots, 2^{d+2}P)$ is reduced, and each of its vertices is a square in $\R$ and in $\Q_p$ for every $p \in \Sigma$.
+\end{lemma}
+
+\begin{proof}
+We verify the claim directly using Hensel's lemma. The steps $2^{i+2}P$ $(1 \le i \le d)$ are positive and strictly increasing, and their subset sums equal $4P$ times distinct sums of distinct powers of $2$, so the cube is reduced. Every vertex has the form $v = 1 + 8Pm$ with $m \in \N$. Then $v > 0$ is a square in $\R$. For an odd prime $p \in \Sigma$, we have $v \equiv 1 \pmod p$, so $v$ is a square in $\Q_p$ by Hensel's lemma. If $2 \in \Sigma$, then $v \equiv 1 \pmod 8$, which is a square in $\Q_2$.
+\end{proof}
+
+\begin{remark}\label{rem:geometry}
+The following assertions about $V_d$ were obtained in the course of this work and are stated here without proof. The variety $V_2$ is rational and $V_3$ is a nodal Calabi--Yau threefold. For every $d \ge 4$, a resolution $\widetilde{V}_d$ has Kodaira dimension $\kappa(\widetilde{V}_d) = d$, so $V_d$ is of general type; for every $d \ge 2$, the irregularity $q(\widetilde{V}_d)$ vanishes, so the Albanese variety of $\widetilde{V}_d$ is trivial. The space of quadrics containing $V_4$ is the $11$-dimensional dual Reed--Muller code $\mathrm{RM}(1, 4)^\perp$; it contains no quadric of rank $3$ and exactly $100$ quadrics of rank $4$, corresponding to the parallelograms in $\{0, 1\}^4$. The rational point of $V_4$ given by the degenerate cube $(10^2; 2400, 4389, 8736, 0)$, which arises from the smallest reduced $3$-dimensional cube in Table~\ref{tab:hilbert}, is a smooth point; approximation of this point at all places, together with Harari's formal lemma~\cite{harari1994}, indicates the absence of Brauer--Manin obstructions to rational points on the open subvariety of non-degenerate cubes. Together with Lemma~\ref{lem:local}, these assertions indicate that neither local conditions nor Brauer--Manin conditions exclude reduced $4$-dimensional Hilbert cubes of squares, and that the vanishing of $q(\widetilde{V}_d)$ prevents a direct reduction to rational points on curves of genus at least $1$ or on abelian varieties via maps from $V_d$.
+\end{remark}
+
+\subsection{Bielliptic Curves and Uniform Rank Bounds}
+
+The conditional bounds of Cilleruelo--Granville and Shkredov--Solymosi rely on uniform bounds for rational points on genus-$2$ curves. In Shkredov and Solymosi's argument~\cite{shkredov-solymosi2021}, and in Solymosi's cube argument with $\gamma = \alpha + \beta$, the relevant curves have the form
+\[
+    C_{\alpha, \beta, \gamma} : y^2 = (x^2 + \alpha)(x^2 + \beta)(x^2 + \gamma),
+\]
+with $\alpha, \beta, \gamma \in \Q$ distinct and nonzero, which ensures that the sextic is squarefree and $C_{\alpha, \beta, \gamma}$ has genus $2$.
+
+\begin{lemma}\label{lem:bielliptic}
+Let $\alpha, \beta, \gamma \in \Q$ be distinct and nonzero, and consider the elliptic curves
+\[
+    E_1 : Y^2 = (u + \alpha)(u + \beta)(u + \gamma), \qquad E_2 : V^2 = (U + \beta\gamma)(U + \alpha\gamma)(U + \alpha\beta),
+\]
+each of which has full rational $2$-torsion. The rational maps $\varphi_1(x, y) \coloneqq (x^2, y)$ and $\varphi_2(x, y) \coloneqq (\alpha\beta\gamma / x^2,\ \alpha\beta\gamma\, y / x^3)$ are non-constant morphisms from $C_{\alpha, \beta, \gamma}$ to $E_1$ and $E_2$, respectively, defined over $\Q$.
+\end{lemma}
+
+\begin{proof}
+We verify both maps by direct substitution. The cubic polynomials defining $E_1$ and $E_2$ have the distinct rational roots $-\alpha, -\beta, -\gamma$ and $-\beta\gamma, -\alpha\gamma, -\alpha\beta$, respectively, so both curves are elliptic with full rational $2$-torsion. For $\varphi_1$, the equation of $C_{\alpha, \beta, \gamma}$ with $u = x^2$ is the equation of $E_1$. For $\varphi_2$, set $U = \alpha\beta\gamma/x^2$ and $V = \alpha\beta\gamma\, y/x^3$. Then $U + \beta\gamma = \beta\gamma(x^2 + \alpha)/x^2$, and similarly for the other two factors, so
+\[
+    (U + \beta\gamma)(U + \alpha\gamma)(U + \alpha\beta) = \frac{(\alpha\beta\gamma)^2 (x^2 + \alpha)(x^2 + \beta)(x^2 + \gamma)}{x^6} = \frac{(\alpha\beta\gamma)^2 y^2}{x^6} = V^2.
+\]
+Both maps are non-constant and defined over $\Q$, and a rational map from a smooth projective curve extends to a morphism.
+\end{proof}
+
+\begin{remark}\label{rem:uniform-rank}
+The maps $\varphi_1$ and $\varphi_2$ are the quotients of $C_{\alpha, \beta, \gamma}$ by the involutions $(x, y) \mapsto (-x, y)$ and $(x, y) \mapsto (-x, -y)$, so by the theorem of Kani and Rosen~\cite{kani-rosen1989} the Jacobian of $C_{\alpha, \beta, \gamma}$ is isogenous over $\Q$ to $E_1 \times E_2$, and its Mordell--Weil rank equals $\operatorname{rank} E_1(\Q) + \operatorname{rank} E_2(\Q)$. Dimitrov, Gao, and Habegger~\cite{dimitrov-gao-habegger2021} proved that every curve $C$ of genus $g \ge 2$ over $\Q$ satisfies $\#C(\Q) \le c(g)^{1 + \rho}$, where $\rho$ is the Mordell--Weil rank of its Jacobian. Consequently, a uniform bound for the Mordell--Weil ranks of elliptic curves over $\Q$ with full rational $2$-torsion would give a uniform bound for $\#C_{\alpha, \beta, \gamma}(\Q)$. This uniform point bound is the Diophantine input used in Shkredov and Solymosi's proof of $|A + A| \gg |A|^{4/3}\exp(\Omega(\log^{\alpha}|A|))$ for every $\alpha < 1/11$, and in the conditional exclusion of Hilbert cubes of squares of bounded dimension through Solymosi's argument. Uniform boundedness of ranks for elliptic curves with full rational $2$-torsion remains open.
+\end{remark}
+
+\begin{thebibliography}{25}
 
 \bibitem{bombieri-zannier2002}
 E.~Bombieri and U.~Zannier,
@@ -405,6 +605,11 @@ A.~Bremner, C.~Elsholtz, and M.~Ulas,
 \emph{Hilbert cubes in the squares},
 preprint, arXiv:2604.05459, 2026.
 
+\bibitem{castryck2020}
+W.~Castryck, R.~Cluckers, P.~Dittmann, and K.~H.~Nguyen,
+\emph{The dimension growth conjecture, polynomial in the degree and without logarithmic factors},
+Algebra Number Theory \textbf{14} (2020), no.~8, 2261--2294.
+
 \bibitem{chang2004}
 M.-C.~Chang,
 \emph{On problems of Erd\H{o}s and Rudin},
@@ -417,8 +622,23 @@ Additive Combinatorics, CRM Proc. Lecture Notes \textbf{43}, Amer. Math. Soc., P
 
 \bibitem{dietmann-elsholtz2015}
 R.~Dietmann and C.~Elsholtz,
-\emph{Hilbert cubes in progression-free sets and in the set of squares},
+\emph{Hilbert cubes in arithmetic sets},
 Rev. Mat. Iberoam. \textbf{31} (2015), no.~4, 1477--1498.
+
+\bibitem{dimitrov-gao-habegger2021}
+V.~Dimitrov, Z.~Gao, and P.~Habegger,
+\emph{Uniformity in Mordell--Lang for curves},
+Ann. of Math. (2) \textbf{194} (2021), no.~1, 237--298.
+
+\bibitem{elsholtz-wurzinger2024}
+C.~Elsholtz and L.~Wurzinger,
+\emph{Sumsets in the set of squares},
+Q. J. Math. \textbf{75} (2024), no.~4, 1243--1254.
+
+\bibitem{formal-conjectures}
+Google DeepMind,
+\emph{Formal Conjectures: a collection of formalized statements of open conjectures in Lean},
+software repository, \url{https://github.com/google-deepmind/formal-conjectures}, commit \texttt{9097e2f}.
 
 \bibitem{freiman1959}
 G.~A.~Freiman,
@@ -435,15 +655,40 @@ B.~Green,
 \emph{100 Open Problems},
 manuscript, University of Oxford, Problem~60, pp.~29--30.
 
+\bibitem{gyarmati2001}
+K.~Gyarmati,
+\emph{On a problem of Diophantus},
+Acta Arith. \textbf{97} (2001), no.~1, 53--65.
+
+\bibitem{harari1994}
+D.~Harari,
+\emph{M\'ethode des fibrations et obstruction de Manin},
+Duke Math. J. \textbf{75} (1994), no.~1, 221--260.
+
 \bibitem{jin2014}
 R.~Jin,
 \emph{Freiman's inverse problem with small doubling property},
 Adv. Math. \textbf{216} (2007), no.~2, 711--752; see also arXiv:1308.0741.
 
+\bibitem{kani-rosen1989}
+E.~Kani and M.~Rosen,
+\emph{Idempotent relations and factors of Jacobians},
+Math. Ann. \textbf{284} (1989), no.~2, 307--327.
+
 \bibitem{landau1908}
 E.~Landau,
 \emph{\"Uber die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate},
 Arch. Math. Phys. (3) \textbf{13} (1908), 305--312.
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381.
 
 \bibitem{sanders2012}
 T.~Sanders,
