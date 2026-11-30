@@ -165,3 +165,13 @@ Parallel development is organized across five tracks, with independent verificat
   - `lean/Green60.green_60.R1.lean`: `819648312c889e16d3d0af024507ed94ff12daa89232503835ac401566f6b168`
   - `lean/Green60.green_60.R1.H1.lean`: `6292be60ddf6207b1d20e8e6ae68c5c1941a7aff7e876504b6a005834dc42434`
 - **Verification & Publication:** Full clean build (`make all`) and test suite (`make test`: **16/16 pass, 0 skips**) verified on `main`, and published `main` to private GitHub repository `ifeigen/ben-green-open-problem-60` (`isPrivate: true`); `~/open-math-agents` left completely untouched.
+
+---
+
+## 2026-11-30 19:24 (+07) — PR #1 Merged (`#104354`) & Backup PR #2 Submitted (`#153574`)
+
+- **PR #1 Merged (`Green60.green_60.R1`):** [lefttosolve2/open-math-agents#104354](https://github.com/lefttosolve2/open-math-agents/pull/104354) (`reductions/Green60.green_60.R1.lean`, `+333/-0`) officially **MERGED** into `upstream/main` (commit `fd6b47988b`).
+- **PR #2 Submitted as Backup (`Green60.green_60.R1.H1`):** [lefttosolve2/open-math-agents#153574](https://github.com/lefttosolve2/open-math-agents/pull/153574)
+  - **Title / State:** `Green60.green_60.R1.H1` · `OPEN` (queued for FIFO `batch-check.yml` processing alongside competing open PR `#149713` by `@7fff-zip`).
+  - **Branch / Commit:** `ifeigen:oma/Green60.green_60.R1.H1` (`32225adef6` off `upstream/main` `97b513733d`).
+  - **Verified File List:** 1 file only — `proofs/Green60.green_60.R1.H1.lean` (`+632/-0`), passing upstream `tools/lint.py` (`ok: true`, `errors: []`, `prerequisite: reductions/Green60.green_60.R1.lean`).
