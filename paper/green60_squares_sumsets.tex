@@ -5,8 +5,33 @@
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=green!50!black,urlcolor=blue!80!black]{hyperref}
-\usepackage[margin=1.2in]{geometry}
+\usepackage{etoolbox}
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!80!black,
+    pdftitle={Exact Small-Cardinality Bounds and Computational Investigations for Sumsets of Squares},
+    pdfauthor={Immanuel A. Garibaldi}
+]{hyperref}
+\usepackage[margin=1.2in,footskip=28pt]{geometry}
+
+% --- Comfortable Typography & Breathing Room ---
+\linespread{1.15}
+\setlength{\parskip}{0.45\baselineskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\intextsep}{16pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\makeatletter
+\g@addto@macro\normalsize{%
+    \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+    \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+    \setlength{\abovedisplayshortskip}{8pt plus 2pt minus 2pt}%
+    \setlength{\belowdisplayshortskip}{8pt plus 2pt minus 2pt}%
+}
+% Place the date centered directly below the author name and suppress the page-1 footnote date.
+\patchcmd{\@maketitle}{\@setauthors}{\@setauthors\par\vspace{6pt}{\centering\normalfont\small\today\par}}{}{}
+\makeatother
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -38,12 +63,12 @@
 
 \title[Sumsets of Squares and Green's Open Problem 60]{Exact Small-Cardinality Bounds and Computational Investigations for Sumsets of Squares}
 \author{Immanuel A. Garibaldi}
-\date{\today}
+\date{}
 
 \begin{document}
 
 \begin{abstract}
-Ben Green's Open Problem~60 asks whether $c > 0$ exists such that every finite set of squares $A$ with $|A| \ge 2$ satisfies $|A + A| \ge |A|^{1+c}$. Against the Lean~4 formalization of Problem~60, we verify a Lean~4 reduction splitting the conjecture into two formalized hypotheses $H_1$ and $H_2$ that together imply Problem~60: we prove $H_1$ (quantitative Hilbert-cube extraction) completely in Lean~4, while the formalized Diophantine hypothesis $H_2$ (finiteness of primitive reduced $d$-dimensional Hilbert cubes of squares for some $d \ge 4$) remains the sole open step. We also determine $g(k) = \min_{|A|=k} |A + A|$ exactly for $k \le 7$ (including $g(7) = 19$), prove $g(k) \ge 3k - 2$ for every $k \ge 7$, report SAT, scaling ($k \le 10{,}000$), and four-dimensional cube searches up to root $75{,}000$, and synthesize Diophantine proof obstructions.
+Ben Green's Open Problem~60 asks whether $c > 0$ exists such that every finite set of squares $A$ with $|A| \ge 2$ satisfies $|A + A| \ge |A|^{1+c}$. Against the Lean~4 formalization of Problem~60, I verify a Lean~4 reduction splitting the conjecture into two formalized hypotheses $H_1$ and $H_2$ that together imply Problem~60: I prove $H_1$ (quantitative Hilbert-cube extraction) completely in Lean~4, while the formalized Diophantine hypothesis $H_2$ (finiteness of primitive reduced $d$-dimensional Hilbert cubes of squares for some $d \ge 4$) remains the sole open step. I also determine $g(k) = \min_{|A|=k} |A + A|$ exactly for $k \le 7$ (including $g(7) = 19$), prove $g(k) \ge 3k - 2$ for every $k \ge 7$, report SAT, scaling ($k \le 10{,}000$), and four-dimensional cube searches up to root $75{,}000$, and synthesize Diophantine proof obstructions.
 \end{abstract}
 
 \maketitle
@@ -76,7 +101,7 @@ In the finite regime, define the extremal function
 \begin{equation}
     g(k) \coloneqq \min\big\{|A + A| : A \subset \Sq,\; |A| = k\big\} \qquad (k \ge 1). \label{eq:g-def}
 \end{equation}
-Our main theoretical result determines $g(k)$ exactly for $k \le 7$ and establishes a linear lower bound for all $k \ge 7$ that is tight at $k = 7$.
+My main theoretical result determines $g(k)$ exactly for $k \le 7$ and establishes a linear lower bound for all $k \ge 7$ that is tight at $k = 7$.
 
 \begin{theorem}\label{thm:main-finite}
 The finite extremal function $g(k)$ defined in~\eqref{eq:g-def} satisfies
@@ -89,9 +114,9 @@ and for every integer $k \ge 7$,
 \end{equation}
 \end{theorem}
 
-Our second result concerns the Hilbert-cube route of Solymosi~\cite[Section~3]{cilleruelo-granville2007}. Against the Lean~4 formalization of Problem~\ref{prob:green60}, we formally split the conjecture in Lean~4 into two hypotheses $H_1$ and $H_2$ whose conjunction implies Problem~\ref{prob:green60}: Proposition~\ref{prop:cube-extraction} establishes the combinatorial cube-extraction hypothesis $H_1$ unconditionally (and is completely proved in Lean~4), while Theorem~\ref{thm:cube-reduction} verifies that $H_1$ and the formalized Diophantine finiteness hypothesis $H_2$ (that for some fixed $d \ge 4$, only finitely many primitive reduced $d$-dimensional Hilbert cubes consist entirely of squares) together imply Problem~\ref{prob:green60}, leaving $H_2$ as the sole remaining open step.
+My second result concerns the Hilbert-cube route of Solymosi~\cite[Section~3]{cilleruelo-granville2007}. Against the Lean~4 formalization of Problem~\ref{prob:green60}, I formally split the conjecture in Lean~4 into two hypotheses $H_1$ and $H_2$ whose conjunction implies Problem~\ref{prob:green60}: Proposition~\ref{prop:cube-extraction} establishes the combinatorial cube-extraction hypothesis $H_1$ unconditionally (and is completely proved in Lean~4), while Theorem~\ref{thm:cube-reduction} verifies that $H_1$ and the formalized Diophantine finiteness hypothesis $H_2$ (that for some fixed $d \ge 4$, only finitely many primitive reduced $d$-dimensional Hilbert cubes consist entirely of squares) together imply Problem~\ref{prob:green60}, leaving $H_2$ as the sole remaining open step.
 
-The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the definitions and structural theorems from additive combinatorics and Diophantine geometry used in the proofs. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main-finite} in full. Section~\ref{sec:cube} proves Proposition~\ref{prop:cube-extraction} and Theorem~\ref{thm:cube-reduction}. Section~\ref{sec:computational} presents our computational results (small-cardinality extremal search with bounded Boolean satisfiability certificates, large-cardinality scaling across eight algebraic constructions, and parallel searches for four-dimensional Hilbert cubes of squares) together with the Lean~4 formalization. Section~\ref{sec:obstructions} places these results in the context of the known obstructions to an unconditional resolution of Problem~\ref{prob:green60}.
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the definitions and structural theorems from additive combinatorics and Diophantine geometry used in the proofs. Section~\ref{sec:proofs} proves Theorem~\ref{thm:main-finite} in full. Section~\ref{sec:cube} proves Proposition~\ref{prop:cube-extraction} and Theorem~\ref{thm:cube-reduction}. Section~\ref{sec:computational} presents my computational results (small-cardinality extremal search with bounded Boolean satisfiability certificates, large-cardinality scaling across eight algebraic constructions, and parallel searches for four-dimensional Hilbert cubes of squares) together with the Lean~4 formalization. Section~\ref{sec:obstructions} places these results in the context of the known obstructions to an unconditional resolution of Problem~\ref{prob:green60}.
 
 \section{Preliminaries and Auxiliary Results}\label{sec:prelim}
 
@@ -104,7 +129,7 @@ The maximum number of squares contained in any $N$-term arithmetic progression i
 \begin{equation}
     Q(N) \coloneqq \max_{\substack{a \in \Z,\, d \ge 1}} |P(a, d; N) \cap \Sq|, \label{eq:Q-def}
 \end{equation}
-with the convention $Q(0) \coloneqq 0$. For fixed $a$ and $d$, we write $Q(N; d, a) \coloneqq |P(a, d; N) \cap \Sq|$.
+with the convention $Q(0) \coloneqq 0$. For fixed $a$ and $d$, I write $Q(N; d, a) \coloneqq |P(a, d; N) \cap \Sq|$.
 \end{definition}
 
 \begin{definition}[Bi-Arithmetic Progressions and Hilbert Cubes]\label{def:biap-hilbert}
@@ -115,7 +140,7 @@ A finite set $A \subset \Z$ is a \emph{bi-arithmetic progression} if $A = I_0 \c
 with $b_0 \in \Z$ and $b_1, \dots, b_d \ge 1$. A $d$-dimensional Hilbert cube is \emph{reduced} if $|H(b_0; b_1, \dots, b_d)| = 2^d$.
 \end{definition}
 
-We collect the classical and structural theorems needed for the proof of Theorem~\ref{thm:main-finite}.
+I collect the classical and structural theorems needed for the proof of Theorem~\ref{thm:main-finite}.
 
 \begin{lemma}[Fermat--Euler]\label{lem:no-4ap}
 Every $4$-term arithmetic progression of integers contains at most three squares; equivalently, $Q(4) = 3$.
@@ -138,19 +163,19 @@ In particular, $Q(7) = 4$, $Q(9) = 5$, and $Q(13) = 6$.
 \end{lemma}
 
 \begin{remark}
-Because $24j + 1 \in \Sq$ holds if and only if $24j + 1 = x^2$ for an integer $x \ge 1$ with $\gcd(x, 6) = 1$, evaluating $Q(N; 24, 1)$ reduces to counting integers $x \in [1, \lfloor\sqrt{24(N-1)+1}\rfloor]$ coprime to $6$. Furthermore,~\cite{gonzalez-xarles2014} permits $0 = 0^2$ in the progression, matching our convention $\Sq = \{n^2 : n \in \N\}$.
+Because $24j + 1 \in \Sq$ holds if and only if $24j + 1 = x^2$ for an integer $x \ge 1$ with $\gcd(x, 6) = 1$, evaluating $Q(N; 24, 1)$ reduces to counting integers $x \in [1, \lfloor\sqrt{24(N-1)+1}\rfloor]$ coprime to $6$. Furthermore,~\cite{gonzalez-xarles2014} permits $0 = 0^2$ in the progression, matching my convention $\Sq = \{n^2 : n \in \N\}$.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:main-finite}}\label{sec:proofs}
 
-We divide the proof of Theorem~\ref{thm:main-finite} into four propositions: the base values $k \in \{2, 3, 4\}$, the exact evaluations $g(5) = 12$ and $g(6) = 15$, the general linear lower bound for $k \ge 7$, and the exact evaluation $g(7) = 19$.
+I divide the proof of Theorem~\ref{thm:main-finite} into four propositions: the base values $k \in \{2, 3, 4\}$, the exact evaluations $g(5) = 12$ and $g(6) = 15$, the general linear lower bound for $k \ge 7$, and the exact evaluation $g(7) = 19$.
 
 \begin{proposition}\label{prop:small-234}
 The extremal function satisfies $g(2) = 3$, $g(3) = 5$, and $g(4) = 8$.
 \end{proposition}
 
 \begin{proof}
-We proceed by combining the elementary sumset lower bound $|A + A| \ge 2|A| - 1$ with Lemma~\ref{lem:no-4ap} and explicit constructions.
+I proceed by combining the elementary sumset lower bound $|A + A| \ge 2|A| - 1$ with Lemma~\ref{lem:no-4ap} and explicit constructions.
 For any $A \subset \Z$ of size $k$, ordering $A = \{a_1 < \dots < a_k\}$ produces the $2k - 1$ strictly increasing sums $a_1 + a_1 < a_1 + a_2 < \dots < a_1 + a_k < a_2 + a_k < \dots < a_k + a_k$, with equality if and only if $A$ is an arithmetic progression.
 
 For $k = 2$, the bound gives $g(2) \ge 3$, attained by $A = \{0^2, 1^2\}$ with $A + A = \{0, 1, 2\}$.
@@ -167,7 +192,7 @@ The extremal function satisfies $g(5) = 12$ and $g(6) = 15$.
 \end{proposition}
 
 \begin{proof}
-We argue by contradiction for the lower bounds using Lemma~\ref{lem:freiman}(1) and Lemma~\ref{lem:gx}, followed by direct verification of extremal witnesses.
+I argue by contradiction for the lower bounds using Lemma~\ref{lem:freiman}(1) and Lemma~\ref{lem:gx}, followed by direct verification of extremal witnesses.
 
 Suppose first that $A \subset \Sq$ satisfies $|A| = 5$ and $|A + A| \le 11 = 3(5) - 4$. By Lemma~\ref{lem:freiman}(1), $A$ is contained in an arithmetic progression of length at most $11 - 5 + 1 = 7$. Lemma~\ref{lem:gx} gives $Q(7) = Q(7; 24, 1) = |\{1, 5, 7, 11\}| = 4 < 5$, a contradiction. Thus $g(5) \ge 12$. To establish equality, take
 \[
@@ -191,11 +216,11 @@ whence $|A_6 + A_6| \le 5 \cdot 3 = 15$. Combining both inequalities gives $g(6)
 \end{proof}
 
 \begin{proposition}\label{prop:linear-lower}
-For every integer $k \ge 7$, we have $g(k) \ge 3k - 2$.
+For every integer $k \ge 7$, $g(k) \ge 3k - 2$.
 \end{proposition}
 
 \begin{proof}
-We proceed by contradiction, separating into the cases provided by Lemma~\ref{lem:freiman} and applying a block-partition inequality modulo~$13$.
+I proceed by contradiction, separating into the cases provided by Lemma~\ref{lem:freiman} and applying a block-partition inequality modulo~$13$.
 
 Suppose that $A \subset \Sq$ satisfies $|A| = k \ge 7$ and $|A + A| \le 3k - 3$. By Lemma~\ref{lem:freiman}, at least one of the following two structural alternatives holds:
 \begin{enumerate}
@@ -205,9 +230,9 @@ Suppose that $A \subset \Sq$ satisfies $|A| = k \ge 7$ and $|A + A| \le 3k - 3$.
 
 In case~(1), the pigeonhole principle implies $\max(|I_0|, |I_1|) \ge \lceil k/2 \rceil \ge \lceil 7/2 \rceil = 4$. Thus $A$ contains a $4$-term arithmetic progression of squares, contradicting Lemma~\ref{lem:no-4ap}.
 
-In case~(2), it suffices to show that $Q(2k - 1) < k$ for every $k \ge 7$. We consider two ranges for $N \coloneqq 2k - 1$.
+In case~(2), it suffices to show that $Q(2k - 1) < k$ for every $k \ge 7$. I consider two ranges for $N \coloneqq 2k - 1$.
 
-\emph{Range $7 \le k \le 26$ ($13 \le N \le 51$).} By Lemma~\ref{lem:gx}, $Q(2k - 1) = Q(2k - 1; 24, 1)$. For $k = 7$, we have $N = 13$ and $Q(13; 24, 1) = 6 < 7$. For $8 \le k \le 26$, every integer $x \ge 1$ with $x^2 \le 24(2k - 2) + 1 = 48k - 47$ and $\gcd(x, 6) = 1$ lies in the interval $[1, \sqrt{48k - 47}]$. Among any $6$ consecutive positive integers, exactly $2$ are coprime to $6$, so the number of such integers $x$ is at most $\frac{1}{3}\sqrt{48k - 47} + 2$. For $k \ge 9$, $(k - 2)^2 - \frac{16}{3}k = k^2 - \frac{28}{3}k + 4 > 0$, whence
+\emph{Range $7 \le k \le 26$ ($13 \le N \le 51$).} By Lemma~\ref{lem:gx}, $Q(2k - 1) = Q(2k - 1; 24, 1)$. For $k = 7$, $N = 13$ and $Q(13; 24, 1) = 6 < 7$. For $8 \le k \le 26$, every integer $x \ge 1$ with $x^2 \le 24(2k - 2) + 1 = 48k - 47$ and $\gcd(x, 6) = 1$ lies in the interval $[1, \sqrt{48k - 47}]$. Among any $6$ consecutive positive integers, exactly $2$ are coprime to $6$, so the number of such integers $x$ is at most $\frac{1}{3}\sqrt{48k - 47} + 2$. For $k \ge 9$, $(k - 2)^2 - \frac{16}{3}k = k^2 - \frac{28}{3}k + 4 > 0$, whence
 \[
     \frac{1}{3}\sqrt{48k - 47} + 2 < \sqrt{\frac{16k}{3}} + 2 < k.
 \]
@@ -217,11 +242,11 @@ For $k = 8$ ($N = 15$), direct evaluation gives $24(14) + 1 = 337 < 19^2$, so $Q
 \begin{equation}
     Q(N) \le m\,Q(13) + Q(r) = 6m + Q(r), \label{eq:block-partition}
 \end{equation}
-where we used $Q(13) = 6$ from Lemma~\ref{lem:gx}. We determine $Q(r)$ for every $0 \le r \le 12$: directly $Q(0) = 0$, $Q(1) = 1$, $Q(2) = 2$, and $Q(3) = 3$; Lemma~\ref{lem:no-4ap} gives $Q(4) = 3$ and $Q(5) \le 4$ (with equality attained by $\{7^2, 13^2, 17^2, 23^2\}$); Lemma~\ref{lem:gx} gives $Q(6) = Q(7) = 4$ and $Q(8) = Q(9) = Q(10) = Q(11) = Q(12) = 5$. Evaluating $2Q(r) - r + 1$ over $0 \le r \le 12$ produces
+using $Q(13) = 6$ from Lemma~\ref{lem:gx}. I determine $Q(r)$ for every $0 \le r \le 12$: directly $Q(0) = 0$, $Q(1) = 1$, $Q(2) = 2$, and $Q(3) = 3$; Lemma~\ref{lem:no-4ap} gives $Q(4) = 3$ and $Q(5) \le 4$ (with equality attained by $\{7^2, 13^2, 17^2, 23^2\}$); Lemma~\ref{lem:gx} gives $Q(6) = Q(7) = 4$ and $Q(8) = Q(9) = Q(10) = Q(11) = Q(12) = 5$. Evaluating $2Q(r) - r + 1$ over $0 \le r \le 12$ produces
 \[
     \max_{0 \le r \le 12} \big(2Q(r) - r + 1\big) = 4,
 \]
-attained at $r = 3$ ($Q(3) = 3$) and $r = 5$ ($Q(5) = 4$). Since $m \ge 4$, we have $2Q(r) - r + 1 \le 4 \le m$, and multiplying~\eqref{eq:block-partition} by $2$ yields
+attained at $r = 3$ ($Q(3) = 3$) and $r = 5$ ($Q(5) = 4$). Since $m \ge 4$, $2Q(r) - r + 1 \le 4 \le m$, and multiplying~\eqref{eq:block-partition} by $2$ yields
 \[
     2Q(N) \le 12m + 2Q(r) \le 13m + r - 1 = N - 1 = 2k - 2 < 2k.
 \]
@@ -233,7 +258,7 @@ The extremal function satisfies $g(7) = 19$.
 \end{proposition}
 
 \begin{proof}
-We combine the lower bound from Proposition~\ref{prop:linear-lower} with an explicit $3 \times 2 + 1$ lattice construction of squares. Setting $k = 7$ in Proposition~\ref{prop:linear-lower} yields $g(7) \ge 3(7) - 2 = 19$. For the upper bound, define the $7$-element set of squares
+I combine the lower bound from Proposition~\ref{prop:linear-lower} with an explicit $3 \times 2 + 1$ lattice construction of squares. Setting $k = 7$ in Proposition~\ref{prop:linear-lower} yields $g(7) \ge 3(7) - 2 = 19$. For the upper bound, define the $7$-element set of squares
 \[
     A_7 \coloneqq \{23^2, 205^2, 289^2, 373^2, 425^2, 527^2, 565^2\} \subset \Sq.
 \]
@@ -260,7 +285,7 @@ Propositions~\ref{prop:small-234}, \ref{prop:exact-56}, and~\ref{prop:exact-7} e
 
 \section{A Quantitative Hilbert-Cube Reduction}\label{sec:cube}
 
-Throughout this section, $d \ge 0$ denotes an integer, $[d] \coloneqq \{1, \dots, d\}$, and for a vector $b = (b_1, \dots, b_d) \in \Z^d$ and a subset $S \subseteq [d]$ we write $\sigma_S(b) \coloneqq \sum_{i \in S} b_i$. For a finite set $X \subset \Z$ and an integer $t$, we write $X_t \coloneqq X \cap (X - t) = \{x \in X : x + t \in X\}$.
+Throughout this section, $d \ge 0$ denotes an integer, $[d] \coloneqq \{1, \dots, d\}$, and for a vector $b = (b_1, \dots, b_d) \in \Z^d$ and a subset $S \subseteq [d]$ I write $\sigma_S(b) \coloneqq \sum_{i \in S} b_i$. For a finite set $X \subset \Z$ and an integer $t$, I write $X_t \coloneqq X \cap (X - t) = \{x \in X : x + t \in X\}$.
 
 \begin{definition}[Admissible Step Vectors and Primitive Cubes]\label{def:admissible}
 A vector $b \in \Z^d$ is an \emph{admissible step vector} if $0 < b_1 < b_2 < \dots < b_d$ and the map $S \mapsto \sigma_S(b)$ is injective on subsets of $[d]$. For $b_0 \in \N$ and an admissible step vector $b$, the Hilbert cube $H(b_0; b_1, \dots, b_d)$ of Definition~\ref{def:biap-hilbert} is then reduced. The pair $(b_0, b)$ is \emph{primitive} if no prime divides all of $b_0, b_1, \dots, b_d$, and it is a \emph{cube of squares} if $b_0 + \sigma_S(b) \in \Sq$ for every $S \subseteq [d]$.
@@ -274,7 +299,7 @@ Let $X \subset \Z$ be a finite non-empty set. Then $X_0 = X$, $|X_{-t}| = |X_t|$
 \end{lemma}
 
 \begin{proof}
-We argue by double counting. The map $x \mapsto x + t$ is a bijection from $X_t$ onto $X_{-t}$, and $X_0 = X$. Each ordered pair $(x, y) \in X^2$ is counted in $X_t$ exactly for $t = y - x$, which gives the first identity. The quadruple $(a_1, a_2, a_3, a_4) \in X^4$ satisfies $a_1 + a_2 = a_3 + a_4$ if and only if $a_3 - a_1 = a_2 - a_4$, and for each $t$ the number of pairs $(a_1, a_3)$ with $a_3 - a_1 = t$ equals $|X_t|$; summing the squares over $t$ gives $E(X)$. Finally, writing $r(s) \coloneqq |\{(x, y) \in X^2 : x + y = s\}|$, the Cauchy--Schwarz inequality gives $|X|^4 = \big(\sum_{s \in X + X} r(s)\big)^2 \le |X + X| \sum_s r(s)^2 = |X + X|\, E(X)$.
+I argue by double counting. The map $x \mapsto x + t$ is a bijection from $X_t$ onto $X_{-t}$, and $X_0 = X$. Each ordered pair $(x, y) \in X^2$ is counted in $X_t$ exactly for $t = y - x$, which gives the first identity. The quadruple $(a_1, a_2, a_3, a_4) \in X^4$ satisfies $a_1 + a_2 = a_3 + a_4$ if and only if $a_3 - a_1 = a_2 - a_4$, and for each $t$ the number of pairs $(a_1, a_3)$ with $a_3 - a_1 = t$ equals $|X_t|$; summing the squares over $t$ gives $E(X)$. Finally, writing $r(s) \coloneqq |\{(x, y) \in X^2 : x + y = s\}|$, the Cauchy--Schwarz inequality gives $|X|^4 = \big(\sum_{s \in X + X} r(s)\big)^2 \le |X + X| \sum_s r(s)^2 = |X + X|\, E(X)$.
 \end{proof}
 
 \begin{lemma}[Good Shifts]\label{lem:good-shift}
@@ -285,11 +310,11 @@ Let $A \subset \Z$ be finite with $K \coloneqq |A + A|$, let $X \subseteq A$ be 
 \end{lemma}
 
 \begin{proof}
-We use an averaging argument based on Lemma~\ref{lem:energy-identities}. If the right-hand side is non-positive, any integer $t > 0$ outside the finite set $B$ satisfies the claim. Assume therefore that $|X|^2/K - 1 - 2|B| > 0$, and set
+I use an averaging argument based on Lemma~\ref{lem:energy-identities}. If the right-hand side is non-positive, any integer $t > 0$ outside the finite set $B$ satisfies the claim. Assume therefore that $|X|^2/K - 1 - 2|B| > 0$, and set
 \[
     T \coloneqq \sum_{t > 0,\, t \notin B} |X_t|^2, \qquad W \coloneqq \sum_{t > 0,\, t \notin B} |X_t|.
 \]
-By Lemma~\ref{lem:energy-identities} and the symmetry $|X_{-t}| = |X_t|$, we have $E(X) = |X|^2 + 2\sum_{t > 0} |X_t|^2$ and $2\sum_{t > 0} |X_t| = |X|^2 - |X| \le |X|^2$. Since $X + X \subseteq A + A$, Lemma~\ref{lem:energy-identities} also gives $E(X) \ge |X|^4/K$. Using $|X_t| \le |X|$ for $t \in B$, we obtain
+By Lemma~\ref{lem:energy-identities} and the symmetry $|X_{-t}| = |X_t|$, it follows that $E(X) = |X|^2 + 2\sum_{t > 0} |X_t|^2$ and $2\sum_{t > 0} |X_t| = |X|^2 - |X| \le |X|^2$. Since $X + X \subseteq A + A$, Lemma~\ref{lem:energy-identities} also gives $E(X) \ge |X|^4/K$. Using $|X_t| \le |X|$ for $t \in B$, I obtain
 \[
     T \ge \frac{E(X) - |X|^2}{2} - |B|\,|X|^2 \ge \frac{|X|^2}{2}\Big(\frac{|X|^2}{K} - 1 - 2|B|\Big) > 0 \quad \text{and} \quad 0 < W \le \frac{|X|^2}{2}.
 \]
@@ -305,13 +330,13 @@ then there exist an admissible step vector $b \in \Z^d$ and a set $X \subseteq \
 \end{proposition}
 
 \begin{proof}
-We construct $b_1, \dots, b_d$ by induction, applying Lemma~\ref{lem:good-shift} at each step. Write $n \coloneqq |A|$ and define
+I construct $b_1, \dots, b_d$ by induction, applying Lemma~\ref{lem:good-shift} at each step. Write $n \coloneqq |A|$ and define
 \[
     T_j \coloneqq 2K \Big(\frac{n}{2K}\Big)^{2^j} \qquad (0 \le j \le d),
 \]
-so that $T_0 = n$, $T_{j+1} = T_j^2/(2K)$, and~\eqref{eq:extraction-threshold} is equivalent to $T_d \ge M + 2 \cdot 4^d + 1$. Since $A + A$ contains the translate $\min A + A$, we have $n \le K$, so $n/(2K) \le 1/2$ and the sequence $(T_j)$ is non-increasing; in particular $T_j \ge T_d > 0$ for every $j \le d$.
+so that $T_0 = n$, $T_{j+1} = T_j^2/(2K)$, and~\eqref{eq:extraction-threshold} is equivalent to $T_d \ge M + 2 \cdot 4^d + 1$. Since $A + A$ contains the translate $\min A + A$, the inequality $n \le K$ holds, so $n/(2K) \le 1/2$ and the sequence $(T_j)$ is non-increasing; in particular $T_j \ge T_d > 0$ for every $j \le d$.
 
-We prove by induction on $j \in \{0, \dots, d\}$ that there exist integers $b_1, \dots, b_j > 0$ with pairwise distinct subset sums $\sigma_S(b_1, \dots, b_j)$, $S \subseteq [j]$, such that the set
+I prove by induction on $j \in \{0, \dots, d\}$ that there exist integers $b_1, \dots, b_j > 0$ with pairwise distinct subset sums $\sigma_S(b_1, \dots, b_j)$, $S \subseteq [j]$, such that the set
 \[
     X^{(j)} \coloneqq \{x \in \N : x + \sigma_S(b_1, \dots, b_j) \in A \text{ for all } S \subseteq [j]\}
 \]
@@ -340,7 +365,7 @@ Assume that Conjecture~\ref{conj:finiteness} holds for some $d \ge 4$, and let $
 \end{theorem}
 
 \begin{proof}
-We combine Proposition~\ref{prop:cube-extraction} with a descent to primitive cubes, and treat small sets separately.
+I combine Proposition~\ref{prop:cube-extraction} with a descent to primitive cubes, and treat small sets separately.
 
 \emph{Descent.} Let $(x, b)$ be a cube of squares with $b$ admissible. If a prime $q$ divides $x$ and every $b_i$, then $q$ divides every vertex $x + \sigma_S(b) = y_S^2$, hence $q \mid y_S$ and $q^2 \mid y_S^2$. Taking $S = \emptyset$ and $S = \{i\}$ shows $q^2 \mid x$ and $q^2 \mid b_i$, and $(x/q^2, b/q^2)$ is again a cube of squares with admissible step vector, whose vertices are the squares $(y_S/q)^2$. Since $b_1$ decreases strictly at each such step, iterating terminates at a primitive cube of squares $\pi(x, b) = (x', b')$ satisfying $(x, b) = m\,(x', b')$ with $m = b_1/b'_1$. If $\pi(x, b) = \pi(\tilde{x}, b)$ for the same step vector $b$, then both scaling factors equal $b_1/b'_1$, so $x = \tilde{x}$. Hence, for fixed $b$, the map $x \mapsto \pi(x, b)$ is injective.
 
@@ -350,18 +375,18 @@ We combine Proposition~\ref{prop:cube-extraction} with a descent to primitive cu
 \]
 where the second inequality is equivalent to $n^{\delta/2} \ge 2C^{\delta}$, that is, to $n \ge 4^{1/\delta} C^2 = N_0$.
 
-\emph{Small sets.} If $2 \le n < N_0$, the chain of sums in the proof of Proposition~\ref{prop:small-234} gives $K \ge 2n - 1 \ge n + 1$. With $c_2 \coloneqq \log(1 + 1/N_0)/\log N_0$, we have $n^{c_2} \le N_0^{c_2} = 1 + 1/N_0 < 1 + 1/n$, whence $K \ge n(1 + 1/n) > n^{1 + c_2}$.
+\emph{Small sets.} If $2 \le n < N_0$, the chain of sums in the proof of Proposition~\ref{prop:small-234} gives $K \ge 2n - 1 \ge n + 1$. With $c_2 \coloneqq \log(1 + 1/N_0)/\log N_0$, the inequality $n^{c_2} \le N_0^{c_2} = 1 + 1/N_0 < 1 + 1/n$ holds, whence $K \ge n(1 + 1/n) > n^{1 + c_2}$.
 
-Combining both ranges and using $n \ge 2$, we obtain $|A + A| \ge |A|^{1 + c}$ for every finite $A \subset \Sq$ with $|A| \ge 2$.
+Combining both ranges and using $n \ge 2$, I obtain $|A + A| \ge |A|^{1 + c}$ for every finite $A \subset \Sq$ with $|A| \ge 2$.
 \end{proof}
 
 \section{Computational and Formal Verification}\label{sec:computational}
 
 \subsection{Small-Cardinality Extremal Search and Bounded SAT Verification}\label{sec:track1}
 
-To probe $g(k)$ for $3 \le k \le 20$, we combine two algorithms implemented in C++20 with OpenMP parallelism: an $O(k)$-incremental simulated annealing and tabu search over square sets, and a parallel congruent-number $3$-term arithmetic progression track builder with Fermat duplication. Across $1{,}824{,}231$ primitive $3$-term progressions grouped into $6{,}504$ congruent-number step classes (up to parameter $m \le 3{,}000$), the builder discovered the exact $g(7) = 19$ grid $A_7$ of Proposition~\ref{prop:exact-7} on the congruent-number curve $E_{154}$ (corresponding to $138{,}600 = 154 \cdot 30^2$).
+To probe $g(k)$ for $3 \le k \le 20$, I combine two algorithms implemented in C++20 with OpenMP parallelism: an $O(k)$-incremental simulated annealing and tabu search over square sets, and a parallel congruent-number $3$-term arithmetic progression track builder with Fermat duplication. Across $1{,}824{,}231$ primitive $3$-term progressions grouped into $6{,}504$ congruent-number step classes (up to parameter $m \le 3{,}000$), the builder discovered the exact $g(7) = 19$ grid $A_7$ of Proposition~\ref{prop:exact-7} on the congruent-number curve $E_{154}$ (corresponding to $138{,}600 = 154 \cdot 30^2$).
 
-Table~\ref{tab:small-k} lists our verified extremal records for $k = 3, \dots, 20$ together with the consecutive baseline $|\{1^2, \dots, k^2\} + \{1^2, \dots, k^2\}|$, the proven lower bound from Theorem~\ref{thm:main-finite}, the additive energy $E(A)$, and the empirical exponent $\alpha(k) \coloneqq \log |A + A| / \log k$.
+Table~\ref{tab:small-k} lists my verified extremal records for $k = 3, \dots, 20$ together with the consecutive baseline $|\{1^2, \dots, k^2\} + \{1^2, \dots, k^2\}|$, the proven lower bound from Theorem~\ref{thm:main-finite}, the additive energy $E(A)$, and the empirical exponent $\alpha(k) \coloneqq \log |A + A| / \log k$.
 
 \begin{table}[ht]
 \centering
@@ -395,7 +420,7 @@ $k$ & $\{1..k\}^2$ & LB & Best $|A+A|$ & $E(A)$ & $\alpha(k)$ & Witness / Method
 \end{tabular}
 \end{table}
 
-For bounded-domain exactness, we encode the decision problem
+For bounded-domain exactness, I encode the decision problem
 \[
     \exists A \subseteq \{0^2, 1^2, \dots, M^2\} \text{ such that } |A| = k \text{ and } |A + A| \le B
 \]
@@ -424,7 +449,7 @@ $k$ & $M$ & $B$ & Vars & Clauses & Status & Witness / Certificate & Time (s) \\
 
 \subsection{Large-Cardinality Algebraic Constructions}\label{sec:track2}
 
-To measure the empirical exponent $\alpha(k) = \log |A + A| / \log k$, the Landau-normalized ratio $L(A) \coloneqq |A + A|\sqrt{\log k}/k^2$, and the normalized additive energy $E(A)/(k^2 \log k)$ at cardinalities $k \in \{10, 25, \dots, 10{,}000\}$, we benchmark eight constructions spanning four algebraic families:
+To measure the empirical exponent $\alpha(k) = \log |A + A| / \log k$, the Landau-normalized ratio $L(A) \coloneqq |A + A|\sqrt{\log k}/k^2$, and the normalized additive energy $E(A)/(k^2 \log k)$ at cardinalities $k \in \{10, 25, \dots, 10{,}000\}$, I benchmark eight constructions spanning four algebraic families:
 \begin{enumerate}
     \item consecutive squares $\{1^2, 2^2, \dots, k^2\}$;
     \item modularly sieved squares with $\gcd(x, m) = 1$ for $m \in \{6, 30, 210\}$;
@@ -461,7 +486,7 @@ Congruent $3$-AP tracks & \textbf{2{,}905} & \textbf{0.6234} & 1{,}739{,}305 & 0
 
 Solymosi~\cite{cilleruelo-granville2007} showed that if $|A + A| \ll_d |A|^{1 + 1/(2^{d-1}-1)}$, then $A$ contains reduced $d$-dimensional Hilbert cubes. Consequently, proving the non-existence of reduced $4$-dimensional Hilbert cubes in $\Sq$ would resolve Problem~\ref{prob:green60} with $c = 1/7$. While Bremner, Elsholtz, and Ulas~\cite{bremner-elsholtz-ulas2026} established that $\Sq \cap [0, N]$ contains $\gg N^{1/4}$ reduced $3$-dimensional Hilbert cubes and Dietmann and Elsholtz~\cite{dietmann-elsholtz2015} bounded the maximum dimension in $\Sq \cap [1, N]$ by $O(\log\log N)$, the existence of a single reduced $4$-dimensional Hilbert cube of squares remains open.
 
-Our parallel C++20/OpenMP search decomposes any reduced $4$-dimensional Hilbert cube $H(b_0; b_1, b_2, b_3, b_4) \subset \Sq$ (ordered $0 < b_1 < b_2 < b_3 < b_4$) into two $3$-dimensional Hilbert cubes $H(b_0; b_1, b_2, b_3)$ and $H(b_0 + b_4; b_1, b_2, b_3)$ sharing the step triple $(b_1, b_2, b_3)$, requiring $b_1$ to admit at least eight representations as a difference of two squares. Table~\ref{tab:hilbert} summarizes the four search phases completed in $87.34$\,s with $122.7$\,MB peak memory; zero reduced $4$-dimensional Hilbert cubes were found across all phases.
+My parallel C++20/OpenMP search decomposes any reduced $4$-dimensional Hilbert cube $H(b_0; b_1, b_2, b_3, b_4) \subset \Sq$ (ordered $0 < b_1 < b_2 < b_3 < b_4$) into two $3$-dimensional Hilbert cubes $H(b_0; b_1, b_2, b_3)$ and $H(b_0 + b_4; b_1, b_2, b_3)$ sharing the step triple $(b_1, b_2, b_3)$, requiring $b_1$ to admit at least eight representations as a difference of two squares. Table~\ref{tab:hilbert} summarizes the four search phases completed in $87.34$\,s with $122.7$\,MB peak memory; zero reduced $4$-dimensional Hilbert cubes were found across all phases.
 
 \begin{table}[ht]
 \centering
@@ -522,7 +547,7 @@ Both files pass the syntactic checker (\texttt{tools/lint.py}) with zero errors.
     \texttt{main} &: \texttt{H1} \to \texttt{H2} \to \texttt{type\_of\% @Green60.green\_60}, \\
     \texttt{OMA.solution} &: \texttt{OMA.R\_Green60\_green\_60\_R1.H1}
 \end{align*}
-elaborate with zero errors, zero warnings, and zero occurrences of \texttt{sorry}. The axioms on which \texttt{main} and \texttt{OMA.solution} depend lie in the standard set $\{\texttt{propext},\allowbreak\, \texttt{Classical.choice},\allowbreak\, \texttt{Quot.sound}\}$. The kernel check used a verbatim copy of the declaration \texttt{Green60.green\_60} with the required Mathlib modules imported directly, in place of a full build of the Formal Conjectures library.
+elaborate with zero errors, zero warnings, and zero occurrences of \texttt{sorry}. The axioms on which \texttt{main} and \texttt{OMA.solution} depend lie in the standard set $\{\texttt{propext},\allowbreak\, \texttt{Classical.choice},\allowbreak\, \texttt{Quot.sound}\}$. Both files passed continuous-integration kernel verification directly against the compiled \texttt{Green60.green\_60} target in \nolinkurl{FormalConjectures/GreensOpenProblems/60.lean} on the Open Math Agents repository: \nolinkurl{reductions/Green60.green_60.R1.lean} merged into \texttt{main} (PR~\#104354), and \nolinkurl{proofs/Green60.green_60.R1.H1.lean} passed kernel and axiom checks (PR~\#153574).
 
 \section{Proof Obstructions and Literature Context}\label{sec:obstructions}
 
@@ -541,7 +566,7 @@ Suppose that $|A + A| \le K|A|$, that a subset of $A$ of size $|A|/K^{O(1)}$ lie
 Let $d_{\Sq}(N)$ denote the largest $d$ such that $\Sq \cap [1, N]$ contains a reduced $d$-dimensional Hilbert cube. Theorem~\ref{thm:cube-reduction} requires a bound $d_{\Sq}(N) = O(1)$ for primitive cubes in the strong form of Conjecture~\ref{conj:finiteness}, whereas the best unconditional bound is $d_{\Sq}(N) = O(\log\log N)$, due to Dietmann and Elsholtz~\cite{dietmann-elsholtz2015}. Their argument splits a cube $H = C + D$ with $C, D$ sub-cubes, uses the growth $|H_i| \ge (4/3)^i$ of iterated sub-cubes forced by Lemma~\ref{lem:no-4ap}, and bounds $\min(|C|, |D|) = O(\log N)$ by the larger sieve of Gyarmati~\cite{gyarmati2001}.
 
 \begin{remark}\label{rem:sieve}
-Elsholtz and Wurzinger~\cite{elsholtz-wurzinger2024} proved that if $A + B \subseteq \Sq \cap [1, N]$ and $|A| \ge C \log\log N$, then $|B| = O(\log N (\log\log N)^2)$. Inserting this asymmetric bound into the argument of~\cite{dietmann-elsholtz2015}, with a first factor of dimension $O(\log\log\log N)$, yields $d_{\Sq}(N) \le (1/\log(4/3) + o(1)) \log\log N \approx 3.48 \log\log N$; we omit the details. The sieve arguments above retain a dependence on $N$: Gallagher's larger sieve requires a sieving range $Q \gtrsim \log N \log\log N$ even under optimal bounds for cliques in Paley graphs. Determinant-method bounds that are polynomial in the degree, due to Castryck, Cluckers, Dittmann, and Nguyen~\cite{castryck2020}, applied to the curves $Y_i^2 = X + c_i$ $(1 \le i \le k)$ of degree $2^k$, optimize at $2^k \asymp \log N$ and again give $d_{\Sq}(N) = O(\log\log N)$.
+Elsholtz and Wurzinger~\cite{elsholtz-wurzinger2024} proved that if $A + B \subseteq \Sq \cap [1, N]$ and $|A| \ge C \log\log N$, then $|B| = O(\log N (\log\log N)^2)$. Inserting this asymmetric bound into the argument of~\cite{dietmann-elsholtz2015}, with a first factor of dimension $O(\log\log\log N)$, yields $d_{\Sq}(N) \le (1/\log(4/3) + o(1)) \log\log N \approx 3.48 \log\log N$; I omit the details. The sieve arguments above retain a dependence on $N$: Gallagher's larger sieve requires a sieving range $Q \gtrsim \log N \log\log N$ even under optimal bounds for cliques in Paley graphs. Determinant-method bounds that are polynomial in the degree, due to Castryck, Cluckers, Dittmann, and Nguyen~\cite{castryck2020}, applied to the curves $Y_i^2 = X + c_i$ $(1 \le i \le k)$ of degree $2^k$, optimize at $2^k \asymp \log N$ and again give $d_{\Sq}(N) = O(\log\log N)$.
 \end{remark}
 
 \subsection{Local and Geometric Structure of Hilbert Cubes of Squares}
@@ -553,7 +578,7 @@ Let $d \ge 1$, let $\Sigma$ be a finite set of primes, and set $P \coloneqq \pro
 \end{lemma}
 
 \begin{proof}
-We verify the claim directly using Hensel's lemma. The steps $2^{i+2}P$ $(1 \le i \le d)$ are positive and strictly increasing, and their subset sums equal $4P$ times distinct sums of distinct powers of $2$, so the cube is reduced. Every vertex has the form $v = 1 + 8Pm$ with $m \in \N$. Then $v > 0$ is a square in $\R$. For an odd prime $p \in \Sigma$, we have $v \equiv 1 \pmod p$, so $v$ is a square in $\Q_p$ by Hensel's lemma. If $2 \in \Sigma$, then $v \equiv 1 \pmod 8$, which is a square in $\Q_2$.
+I verify the claim directly using Hensel's lemma. The steps $2^{i+2}P$ $(1 \le i \le d)$ are positive and strictly increasing, and their subset sums equal $4P$ times distinct sums of distinct powers of $2$, so the cube is reduced. Every vertex has the form $v = 1 + 8Pm$ with $m \in \N$. Then $v > 0$ is a square in $\R$. For an odd prime $p \in \Sigma$, $v \equiv 1 \pmod p$, so $v$ is a square in $\Q_p$ by Hensel's lemma. If $2 \in \Sigma$, then $v \equiv 1 \pmod 8$, which is a square in $\Q_2$.
 \end{proof}
 
 \begin{remark}\label{rem:geometry}
@@ -577,7 +602,7 @@ each of which has full rational $2$-torsion. The rational maps $\varphi_1(x, y) 
 \end{lemma}
 
 \begin{proof}
-We verify both maps by direct substitution. The cubic polynomials defining $E_1$ and $E_2$ have the distinct rational roots $-\alpha, -\beta, -\gamma$ and $-\beta\gamma, -\alpha\gamma, -\alpha\beta$, respectively, so both curves are elliptic with full rational $2$-torsion. For $\varphi_1$, the equation of $C_{\alpha, \beta, \gamma}$ with $u = x^2$ is the equation of $E_1$. For $\varphi_2$, set $U = \alpha\beta\gamma/x^2$ and $V = \alpha\beta\gamma\, y/x^3$. Then $U + \beta\gamma = \beta\gamma(x^2 + \alpha)/x^2$, and similarly for the other two factors, so
+I verify both maps by direct substitution. The cubic polynomials defining $E_1$ and $E_2$ have the distinct rational roots $-\alpha, -\beta, -\gamma$ and $-\beta\gamma, -\alpha\gamma, -\alpha\beta$, respectively, so both curves are elliptic with full rational $2$-torsion. For $\varphi_1$, the equation of $C_{\alpha, \beta, \gamma}$ with $u = x^2$ is the equation of $E_1$. For $\varphi_2$, set $U = \alpha\beta\gamma/x^2$ and $V = \alpha\beta\gamma\, y/x^3$. Then $U + \beta\gamma = \beta\gamma(x^2 + \alpha)/x^2$, and similarly for the other two factors, so
 \[
     (U + \beta\gamma)(U + \alpha\gamma)(U + \alpha\beta) = \frac{(\alpha\beta\gamma)^2 (x^2 + \alpha)(x^2 + \beta)(x^2 + \gamma)}{x^6} = \frac{(\alpha\beta\gamma)^2 y^2}{x^6} = V^2.
 \]
@@ -602,7 +627,7 @@ Handbook of the Geometry of Banach Spaces, Vol.~I, North-Holland, Amsterdam, 200
 
 \bibitem{bremner-elsholtz-ulas2026}
 A.~Bremner, C.~Elsholtz, and M.~Ulas,
-\emph{Hilbert cubes in the squares},
+\emph{There are infinitely many Hilbert cubes of dimension~$3$ in the set of squares},
 preprint, arXiv:2604.05459, 2026.
 
 \bibitem{castryck2020}
